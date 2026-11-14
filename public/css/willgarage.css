@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap');
+
+:root {
+    --wg-navy: #0B1B32;
+    --wg-orange: #FF6B1A;
+    --wg-orange-hover: #e0580d;
+    --wg-orange-soft: rgba(255, 107, 26, 0.28);
+    --wg-charcoal: #121212;
+    --wg-white: #FFFFFF;
+
+    --bs-primary: #FF6B1A;
+    --bs-body-color: #121212
+    --bs-body-bg: #FFFFFF
+    --bs-body-font-family: 'Chakra Petch', sans-serif;
+}
+
+body {
+    font-family: 'Chakra Petch', sans-serif;
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+}
+
+.bg-wg-navy {
+    background-color: var(--wg-navy) !important;
+    color: var(--wg-white);
+}
+
+.bg-wg-white {
+    background-color: var(--wg-white) !important;
+    color: var(--wg-charcoal);
+}
+
+.wg-sidebar {
+    background-color: var(--wg-navy);
+    color: var(--wg-white);
+    min-height: 100vh;
+}
+
+.wg-nav-link {
+    color: var(--wg-white);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.wg-nav-link:hover, .wg-nav-link.active {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+}
+
+.wg-banner {
+    background-color: var(--wg-navy);
+    color: var(--wg-white);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+}
+
+.wg-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 20px;
+    padding: 1.25rem 1.5rem;
+}
+
+.btn-wg-orange {
+    background-color: var(--wg-orange);
+    border-color: var(--wg-orange);
+    color: var(--wg-white);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-wg-orange:hover {
+    background-color: var(--wg-orange-hover);
+    border-color: var(--wg-orange-hover);
+    color: var(--wg-white);
+}
+
+.text-wg-orange {
+    color: var(--wg-orange) !important;
+}
