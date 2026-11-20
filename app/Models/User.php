@@ -2,31 +2,42 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
-{
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+class User extends Authenticatable {
+    use Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+    protected $primaryKey = 'user_id';
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'phone',
+    ];
+
+    protected $hidden = [
+        'password',
+    ];
+
+    protected function vehicles() {
+        return $this->hasMany(Vehicle::class, 'user_id', 'user_id');
+    }
+
+    public function advisorAppointments() {
+        return $this->hasMany(ServiceAppointment::class, 'service_advisor_id', 'user_id');
+    }
+
+    public function mechanicAppointments() {
+        return $this->hasMany(ServiceAppointment::class, 'mechanic_id', 'user_id');
+    }
+
+    public function stockLogs(){
+        return $this->hasMany(StockLog::class, 'user_id', 'user_id');
+    }
+
+    public function transactions(){
+        return $this->hasMany(Transaction::class, 'cashier_id', 'user_id');
     }
 }
