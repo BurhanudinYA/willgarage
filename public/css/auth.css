@@ -1,0 +1,132 @@
+.wg-guest-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.wg-auth-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+.wg-auth-card {
+    border: 2px solid var(--wg-orange);
+    border-radius: 16px;
+    padding: 2.25rem 2.5rem 2.5rem;
+}
+
+.wg-auth-logo-box {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.wg-auth-logo {
+    width: 84px;
+    height: auto;
+    object-fit: contain;
+}
+
+.wg-auth-tabs {
+    background-color: var(--wg-white);
+    border: 2px solid var(--wg-charcoal);
+    border-radius: 10px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.wg-auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.45rem 0.75rem;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: var(--wg-orange);
+    background-color: var(--wg-white);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wg-auth-tab:hover {
+    color: var(--wg-orange);
+}
+
+.wg-auth-tab.active {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+}
+
+.wg-auth-tab.active:hover {
+    color: var(--wg-white);
+}
+
+.wg-auth-label {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+}
+
+.wg-auth-input {
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+    border: 2px solid var(--wg-white);
+    border-radius: 10px;
+    padding: 0.6rem 0.95rem;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.wg-auth-input:focus {
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+    border-color: var(--wg-orange);
+    box-shadow: none;
+}
+
+.wg-auth-error {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.35rem;
+    display: block;
+}
+
+.wg-auth-submit-box {
+    text-align: center;
+    margin-top: 1.75rem;
+}
+
+.wg-auth-submit {
+    min-width: 175px;
+    padding: 0.55rem 1.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.wg-auth-footer-text {
+    text-align: center;
+    color: var(--wg-white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+}
+
+.wg-auth-footer-link {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.wg-auth-footer-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .wg-auth-card {
+        padding: 1.75rem 1.5rem 2rem;
+    }
+}
