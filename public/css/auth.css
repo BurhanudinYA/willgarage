@@ -222,6 +222,26 @@
     text-decoration: underline;
 }
 
+.wg-auth-header {
+    text-align: center;
+    margin-bottom: 1.4rem;
+}
+
+.wg-auth-title {
+    color: var(--wg-orange);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.wg-auth-subtitle {
+    color: var(--wg-white);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.88;
+    margin-bottom: 0;
+}
+
 @media (max-width: 576px) {
     .wg-auth-card {
         padding: 1.75rem 1.5rem 2rem;

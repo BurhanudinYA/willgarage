@@ -13,3 +13,11 @@ Route::get('/login', function() {
 Route::get('/register', function() {
     return view('auth.register');
 })->name('register');
+
+Route::get('/forget-password', function () {
+    return view('auth.forgot-password');
+})->name('password.request');
+
+Route::get('/reset-password/{token?}', function ($token = 'preview-token') {
+    return view('auth.reset-password', ['token' => $token]);
+})->name('password.reset');
