@@ -12,6 +12,11 @@
     </head>
         <body class="@yield('body-class', 'bg-wg-navy wg-guest-body')">
             @yield('content')
+            <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.js"></script>
+
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
             @stack('scripts')
         </body>
