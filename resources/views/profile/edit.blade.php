@@ -6,71 +6,57 @@
     <title>Edit Profil - WillGarage</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 min-h-screen py-10">
-    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow p-6">
-        <div class="flex items-center justify-between border-b pb-4 mb-6">
-            <h1 class="text-xl font-bold text-gray-800">Edit Profil</h1>
-            <a href="{{ route('profile.show') }}" class="text-sm text-gray-600 hover:underline">
+<body class="bg-slate-100 min-h-screen py-10 text-slate-900">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-[#0f1f38] px-6 py-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-orange-400">Will Garage</p>
+                <h1 class="text-xl font-bold text-white">Edit Profil</h1>
+            </div>
+            <a href="{{ route('profile.show') }}"
+               class="text-sm font-medium text-slate-200 hover:text-orange-400 transition">
                 Kembali
             </a>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form action="{{ route('profile.update') }}" method="POST" class="p-6 space-y-4">
             @csrf
             @method('PUT')
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Foto Profil</label>
-                <input type="file" name="avatar" accept="image/*"
-                       class="block w-full text-sm text-gray-600 border rounded-lg p-2">
-                @error('avatar')
-                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
-                <input type="text" name="name" value="{{ old('name', $user->name) }}" required
-                       class="w-full border rounded-lg px-3 py-2 text-sm">
+                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">Nama Lengkap</label>
+                <input type="text" name="name" value="{{ old('name', $user->name) }}" maxlength="100" required
+                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
                 @error('name')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email', $user->email) }}" required
-                       class="w-full border rounded-lg px-3 py-2 text-sm">
+                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">Email</label>
+                <input type="email" name="email" value="{{ old('email', $user->email) }}" maxlength="100" required
+                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
                 @error('email')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
-                <input type="text" name="phone" value="{{ old('phone', $user->phone ?? '') }}"
-                       class="w-full border rounded-lg px-3 py-2 text-sm">
+                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">No. Telepon</label>
+                <input type="text" name="phone" value="{{ old('phone', $user->phone ?? '') }}" maxlength="20"
+                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
                 @error('phone')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
-                <textarea name="address" rows="3"
-                          class="w-full border rounded-lg px-3 py-2 text-sm">{{ old('address', $user->address ?? '') }}</textarea>
-                @error('address')
-                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="flex justify-end gap-2 pt-2">
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                 <a href="{{ route('profile.show') }}"
-                   class="px-4 py-2 border rounded-lg text-sm text-gray-700 hover:bg-gray-50">
+                   class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
                     Batal
                 </a>
                 <button type="submit"
-                        class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700">
+                        class="px-4 py-2 bg-[#f97316] text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition">
                     Simpan Perubahan
                 </button>
             </div>

@@ -32,8 +32,7 @@ class ProfileController extends Controller
     {
         $this->profileService->updateProfile(
             $request->user(),
-            $request->safe()->except(['avatar']),
-            $request->file('avatar')
+            $request->validated()
         );
 
         return redirect()
