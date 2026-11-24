@@ -11,5 +11,5 @@ Route::get('/login', function() {
 })->name('login');
 
 Route::get('/register', function() {
-    return view('auth.login');//masih sementara
+    return view('auth.register');
 })->name('register');
