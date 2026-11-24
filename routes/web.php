@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\KasirController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,7 +8,7 @@ Route::get('/', function () {
 });
 
 // Route Kasir & Transaksi
-Route::get('/kasir', [TransaksiController::class, 'kasir'])->name('kasir.index');
+Route::get('/kasir', [KasirController::class, 'kasir'])->name('kasir.index');
 
 Route::prefix('transaksi')->name('transaksi.')->group(function () {
     Route::get('/', [TransaksiController::class, 'index'])->name('index');
