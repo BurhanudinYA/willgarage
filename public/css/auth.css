@@ -48,11 +48,12 @@
     text-decoration: none;
     color: var(--wg-orange);
     background-color: var(--wg-white);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-.wg-auth-tab:hover {
-    color: var(--wg-orange);
+.wg-auth-tab:not(.active):hover {
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-orange-hover);
 }
 
 .wg-auth-tab.active {
@@ -61,6 +62,7 @@
 }
 
 .wg-auth-tab.active:hover {
+    background-color: var(--wg-orange);
     color: var(--wg-white);
 }
 
@@ -88,6 +90,37 @@
     box-shadow: none;
 }
 
+.wg-auth-input::placeholder {
+    color: var(--wg-charcoal);
+    opacity: 0.55;
+    font-weight: 400;
+}
+
+.wg-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.wg-password-toggle {
+    position: absolute;
+    right: 0.85rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wg-charcoal);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.wg-password-toggle:hover, .wg-password-toggle:focus {
+    color: var(--wg-orange);
+    outline: none;
+}
+
 .wg-auth-error {
     font-size: 0.85rem;
     font-weight: 600;
@@ -105,6 +138,18 @@
     padding: 0.55rem 1.75rem;
     font-size: 1.1rem;
     font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.wg-auth-submit:disabled {
+    background-color: var(--wg-orange);
+    border-color: var(--wg-orange);
+    color: var(--wg-white);
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .wg-auth-footer-text {
@@ -122,6 +167,58 @@
 }
 
 .wg-auth-footer-link:hover {
+    text-decoration: underline;
+}
+
+.wg-auth-alert {
+    border-radius: 10px;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    border: 1.5px solid var(--wg-orange);
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-white);
+}
+
+.wg-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.wg-auth-check .form-check-input {
+    margin-top: 0;
+    cursor: pointer;
+    border-color: var(--wg-white);
+    background-color: var(--wg-white);
+}
+
+.wg-auth-check .form-check-input:checked {
+    background-color: var(--wg-orange);
+    border-color: var(--wg-orange);
+}
+
+.wg-auth-check .form-check-input:focus {
+    border-color: var(--wg-orange);
+    box-shadow: none;
+}
+
+.wg-auth-forgot {
+    margin-left: auto;
+    color: var(--wg-orange);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.wg-auth-forgot:hover {
+    color: var(--wg-orange-hover);
     text-decoration: underline;
 }
 
