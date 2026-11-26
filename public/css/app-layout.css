@@ -1,0 +1,367 @@
+:root {
+    --wg-sidebar-width: 245px;
+    --wg-topbar-height: 78px;
+}
+
+.wg-app-body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.wg-app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.wg-sidebar {
+    width: var(--wg-sidebar-width);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wg-sidebar-top {
+    padding: 1.35rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.wg-sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.wg-sidebar-logo {
+    width: 112px;
+    height: auto;
+    object-fit: contain;
+}
+
+.wg-sidebar-close {
+    position: absolute;
+    right: 0.85rem;
+    top: 1rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.35rem;
+    cursor: pointer;
+}
+
+.wg-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0.95rem 1rem;
+}
+
+.wg-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.wg-sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+}
+
+.wg-sidebar-group {
+    margin-bottom: 0.35rem;
+}
+
+.wg-sidebar-heading {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--wg-orange);
+    padding: 0.45rem 0.65rem 0.4rem;
+    letter-spacing: 0.02em;
+}
+
+.wg-sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.wg-sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.62rem 0.9rem;
+    border-radius: 10px;
+    color: var(--wg-white);
+    font-size: 0.96rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wg-sidebar-link:hover {
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-white);
+}
+
+.wg-sidebar-link.is-active {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    font-weight: 600;
+}
+
+.wg-sidebar-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    margin: 0.85rem -0.95rem 0.65rem;
+}
+
+.wg-sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.9rem 1rem;
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.wg-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.wg-user-profile-link {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.wg-user-profile-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.wg-user-profile-link:hover .wg-user-name {
+    color: var(--wg-orange, #ff6b00);
+}
+
+.wg-user-profile-link:hover .wg-user-avatar {
+    color: var(--wg-orange, #ff6b00);
+}
+
+.wg-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wg-white);
+    flex-shrink: 0;
+}
+
+.wg-user-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.wg-user-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--wg-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wg-user-role {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--wg-orange);
+}
+
+.wg-sidebar-logout-icon {
+    color: var(--wg-orange);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.wg-sidebar-logout-icon:hover {
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-white);
+}
+
+.wg-app-main-area {
+    flex: 1;
+    margin-left: var(--wg-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.wg-topbar {
+    height: var(--wg-topbar-height);
+    background-color: var(--wg-white);
+    border-bottom: 1px solid #E5E7EB;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.wg-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.wg-topbar-menu-btn {
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    color: var(--wg-navy);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.wg-topbar-title {
+    font-size: 2.05rem;
+    font-weight: 700;
+    color: var(--wg-orange);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    line-height: 1;
+}
+
+.wg-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.wg-status-pill {
+    background-color: var(--wg-orange, #ff6b00);
+    color: var(--wg-white, #ffffff);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.55rem 1.15rem;
+    border-radius: 10px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.25s ease;
+}
+
+.wg-status-pill.is-open {
+    background-color: var(--wg-orange, #ff6b00);
+    color: #ffffff;
+}
+
+.wg-status-pill.is-closed {
+    background-color: var(--wg-navy, #0b192c);
+    color: #ffffff;
+}
+
+.wg-notif-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.wg-notif-btn:hover {
+    background-color: var(--wg-orange-hover);
+}
+
+.wg-signout-btn {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.wg-signout-btn:hover {
+    background-color: var(--wg-orange-hover);
+    color: var(--wg-white);
+}
+
+.wg-app-content {
+    flex: 1;
+    padding: 1.5rem 2rem 2.25rem;
+}
+
+.wg-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 27, 50, 0.55);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .wg-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .wg-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .wg-sidebar-backdrop.is-open {
+        display: block;
+    }
+
+    .wg-app-main-area {
+        margin-left: 0;
+    }
+
+    .wg-topbar {
+        padding: 0 1.15rem;
+    }
+
+    .wg-topbar-title {
+        font-size: 1.6rem;
+    }
+
+    .wg-app-content {
+        padding: 1.25rem 1.15rem 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wg-status-pill {
+        display: none;
+    }
+}
