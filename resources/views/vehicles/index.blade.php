@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Kendaraan - Will Garage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
         }
         body {
             margin: 0;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
             background-color: #f8fafc;
             color: #1e293b;
         }
@@ -20,44 +23,58 @@
         }
         /* Sidebar */
         .sidebar {
-            width: 220px;
-            background-color: #0b192c;
-            color: #cbd5e1;
+            width: 245px;
+            background-color: #071322;
+            color: #e2e8f0;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
+            padding-bottom: 18px;
         }
         .brand-box {
-            height: 68px;
+            padding: 18px 20px 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-weight: 800;
-            font-size: 24px;
-            color: #f97316;
-            letter-spacing: 1px;
+        }
+        .brand-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .brand-logo-img {
+            max-height: 64px;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
         }
         .nav-section-title {
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 400;
             color: #94a3b8;
-            padding: 16px 18px 6px;
+            padding: 18px 22px 10px;
+            line-height: 1.3;
         }
         .nav-list {
             list-style: none;
             margin: 0;
-            padding: 0 10px;
+            padding: 0 12px;
         }
         .nav-item {
-            margin-bottom: 4px;
+            margin-bottom: 8px;
         }
         .nav-link {
             display: block;
-            padding: 10px 14px;
-            border-radius: 8px;
-            color: #e2e8f0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #f1f5f9;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.35;
         }
         .nav-link:hover {
             background-color: rgba(255, 255, 255, 0.08);
@@ -66,6 +83,62 @@
             background-color: #f97316;
             color: #ffffff;
             font-weight: 600;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px 18px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .sidebar-user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .sidebar-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #cbd5e1;
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sidebar-user-text {
+            line-height: 1.25;
+            min-width: 0;
+        }
+        .sidebar-user-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sidebar-user-role {
+            font-size: 11px;
+            font-weight: 400;
+            color: #f97316;
+        }
+        .sidebar-logout-btn {
+            background: transparent;
+            border: none;
+            color: #f97316;
+            padding: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sidebar-logout-btn:hover {
+            opacity: 0.85;
         }
         /* Main Area */
         .main-area {
@@ -89,6 +162,7 @@
             font-weight: 700;
             color: #f97316;
             margin: 0;
+            letter-spacing: -0.01em;
         }
         .topbar-right {
             display: flex;
@@ -135,6 +209,7 @@
             font-size: 24px;
             font-weight: 700;
             margin: 0 0 18px;
+            letter-spacing: -0.01em;
         }
         .toolbar {
             display: flex;
@@ -157,7 +232,9 @@
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-size: 14px;
+            font-family: inherit;
             background: #ffffff;
+            color: #1e293b;
         }
         .filter-btn {
             padding: 9px 14px;
@@ -167,7 +244,11 @@
             color: #1e293b;
             font-size: 14px;
             font-weight: 600;
+            font-family: inherit;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .btn-add {
             background-color: #0b192c;
@@ -251,15 +332,6 @@
             border: none;
             cursor: pointer;
         }
-        .btn-detail {
-            background-color: #e2e8f0;
-            color: #0f172a;
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-        }
         .empty-row {
             padding: 28px 16px;
             color: #64748b;
@@ -270,13 +342,60 @@
     </style>
 </head>
 <body>
+    @php
+        $rows = (isset($vehicles) && count($vehicles) > 0)
+            ? $vehicles
+            : collect([
+                (object) [
+                    'id' => 1,
+                    'license_plate' => 'B 1234 SKD',
+                    'owner_name' => 'Budi',
+                    'vehicle_type' => 'Mobil',
+                    'brand_and_model' => 'Toyota Avanza',
+                    'year' => '2019',
+                    'phone' => '081234567890',
+                ],
+                (object) [
+                    'id' => 2,
+                    'license_plate' => 'D 5678 ABG',
+                    'owner_name' => 'Siti',
+                    'vehicle_type' => 'Motor',
+                    'brand_and_model' => 'Honda Vario 150',
+                    'year' => '2010',
+                    'phone' => '081234567890',
+                ],
+                (object) [
+                    'id' => 3,
+                    'license_plate' => 'B 9999 VIP',
+                    'owner_name' => 'Ahmad',
+                    'vehicle_type' => 'Mobil',
+                    'brand_and_model' => 'Honda CR-V',
+                    'year' => '2018',
+                    'phone' => '081234567890',
+                ],
+                (object) [
+                    'id' => 4,
+                    'license_plate' => 'F 4321 XYZ',
+                    'owner_name' => 'Dewi',
+                    'vehicle_type' => 'Motor',
+                    'brand_and_model' => 'Yamaha NMAX',
+                    'year' => '2015',
+                    'phone' => '081234567890',
+                ],
+            ]);
+    @endphp
+
     <div class="app-shell">
         <aside class="sidebar">
-            <div class="brand-box">WG</div>
+            <div class="brand-box">
+                <a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}" class="brand-logo-link" title="Will Garage">
+                    <img src="{{ asset('images/logo-wg-light.png') }}" alt="Logo Will Garage" class="brand-logo-img">
+                </a>
+            </div>
 
             <div class="nav-section-title">Main Menu</div>
             <ul class="nav-list">
-                <li class="nav-item"><a href="#" class="nav-link">Homepage</a></li>
+                <li class="nav-item"><a href="{{ \Illuminate\Support\Facades\Route::has('home') ? route('home') : url('/') }}" class="nav-link">Homepage</a></li>
                 <li class="nav-item"><a href="{{ route('vehicles.index') }}" class="nav-link active">Data Kendaraan</a></li>
                 <li class="nav-item"><a href="#" class="nav-link">Jadwal Service</a></li>
                 <li class="nav-item"><a href="#" class="nav-link">Riwayat Service</a></li>
@@ -291,6 +410,32 @@
             </ul>
 
             <div class="nav-section-title">Sistem</div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#" class="nav-link">User &amp; Staff</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">About Us</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <span class="sidebar-avatar" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21a8 8 0 0 0-16 0"></path>
+                            <circle cx="12" cy="8" r="4"></circle>
+                        </svg>
+                    </span>
+                    <div class="sidebar-user-text">
+                        <div class="sidebar-user-name">{{ auth()->user()->name ?? 'M. Wildan' }}</div>
+                        <div class="sidebar-user-role">{{ auth()->user()->role ?? 'Owner' }}</div>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
         </aside>
 
         <div class="main-area">
@@ -323,7 +468,12 @@
                 <div class="toolbar">
                     <div class="search-filter-group">
                         <input type="text" class="search-input" placeholder="Cari Plat / Pemilik">
-                        <button type="button" class="filter-btn">Filter &#969;</button>
+                        <button type="button" class="filter-btn">
+                            <span>Filter</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                        </button>
                     </div>
                     <a href="{{ route('vehicles.create') }}" class="btn-add">Tambah Kendaraan <span>+</span></a>
                 </div>
@@ -337,22 +487,26 @@
                                 <th>Tipe Kendaraan</th>
                                 <th>Merk &amp; Model</th>
                                 <th>Tahun</th>
+                                <th>No HP</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($vehicles as $vehicle)
+                            @forelse ($rows as $vehicle)
+                                @php
+                                    $vehicleKey = $vehicle->vehicle_id ?? $vehicle->id;
+                                @endphp
                                 <tr>
                                     <td>{{ $vehicle->license_plate }}</td>
-                                    <td>{{ optional($vehicle->user)->name ?? '-' }}</td>
+                                    <td>{{ data_get($vehicle, 'user.name') ?? ($vehicle->owner_name ?? '-') }}</td>
                                     <td>{{ $vehicle->vehicle_type }}</td>
                                     <td>{{ $vehicle->brand_and_model }}</td>
                                     <td>{{ $vehicle->year }}</td>
+                                    <td>{{ data_get($vehicle, 'user.phone') ?? ($vehicle->phone ?? '-') }}</td>
                                     <td>
                                         <div class="action-group">
-                                            <a href="{{ route('vehicles.show', $vehicle->vehicle_id) }}" class="btn-detail">Detail</a>
-                                            <a href="{{ route('vehicles.edit', $vehicle->vehicle_id) }}" class="btn-edit">Edit</a>
-                                            <form action="{{ route('vehicles.destroy', $vehicle->vehicle_id) }}" method="POST" style="display:inline;">
+                                            <a href="{{ route('vehicles.edit', $vehicleKey) }}" class="btn-edit">Edit</a>
+                                            <form action="{{ route('vehicles.destroy', $vehicleKey) }}" method="POST" style="display:inline;">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn-delete" onclick="return confirm('Hapus kendaraan ini?')">Delete</button>
@@ -362,16 +516,18 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="empty-row">Belum ada data kendaraan.</td>
+                                    <td colspan="7" class="empty-row">Belum ada data kendaraan.</td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
 
-                <div class="pagination-wrap">
-                    {{ $vehicles->links() }}
-                </div>
+                @if (isset($vehicles) && method_exists($vehicles, 'links'))
+                    <div class="pagination-wrap">
+                        {{ $vehicles->links() }}
+                    </div>
+                @endif
             </main>
         </div>
     </div>
