@@ -1,0 +1,58 @@
+@props(['activeRole' => 'admin'])
+
+<header class="wg-topbar">
+    <div class="wg-topbar-left">
+        <button type="button" id="wgSidebarToggle" class="wg-topbar-menu-btn d-lg-none" aria-label="Buka Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+            </svg>
+        </button>
+        <a href="{{ route('homepage.index', ['role' => $activeRole]) }}" class="wg-topbar-title">
+            Will Garage
+        </a>
+    </div>
+
+    <div class="wg-topbar-actions">
+        @php
+            $currentHour = now('Asia/Jakarta')->hour;
+            $isWorkshopOpen = $currentHour >= 8 && $currentHour < 18;
+        @endphp
+
+        <span id="wgWorkshopStatus"
+            class="wg-status-pill {{ $isWorkshopOpen ? 'is-open' : 'is-closed' }}">
+            {{ $isWorkshopOpen ? 'Bengkel Buka 08:00 - 18:00' : 'Bengkel Tutup' }}
+        </span>
+
+        <script>
+            (function () {
+                function updateWorkshopStatus() {
+                    const badge = document.getElementById('wgWorkshopStatus');
+                    if (!badge) return;
+
+                    const nowWib = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+                    const hour = nowWib.getHours();
+                    const isOpen = hour >= 8 && hour < 18;
+
+                    badge.classList.toggle('is-open', isOpen);
+                    badge.classList.toggle('is-closed', !isOpen);
+                    badge.textContent = isOpen
+                        ? 'Bengkel Buka | 08:00 - 18:00'
+                        : 'Bengkel Tutup';
+                }
+
+                updateWorkshopStatus();
+                setInterval(updateWorkshopStatus, 30000);
+            })();
+        </script>
+
+        <button type="button" class="wg-notif-btn" aria-label="Notifikasi" title="Notifikasi">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/>
+            </svg>
+        </button>
+
+        <a href="{{ Route::has('login') ? route('login') : '#' }}" class="wg-signout-btn">
+            Sign Out
+        </a>
+    </div>
+</header>
