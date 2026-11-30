@@ -23,7 +23,7 @@
 
         <div class="card-body p-4">
             @if (session('success'))
-                <div class="alert alert-warning border-0 rounded-3 mb-4" role="alert">
+                <div class="alert alert-success border-0 rounded-3 mb-4" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
