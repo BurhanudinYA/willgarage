@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Kendaraan</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: Arial, sans-serif;
             background-color: #f4f6f9;
@@ -75,15 +78,19 @@
             color: #374151;
         }
         input[type="text"],
-        input[type="number"] {
+        input[type="number"],
+        select {
             width: 100%;
             box-sizing: border-box;
             padding: 10px 12px;
             border: 1px solid #d1d5db;
             border-radius: 6px;
             font-size: 14px;
+            background-color: #ffffff;
+            color: #1f2937;
         }
-        input:focus {
+        input:focus,
+        select:focus {
             outline: none;
             border-color: #2563eb;
         }
@@ -116,7 +123,11 @@
 
             <div class="form-group">
                 <label for="vehicle_type">Jenis Kendaraan</label>
-                <input type="text" id="vehicle_type" name="vehicle_type" value="{{ old('vehicle_type') }}" placeholder="Contoh: Motor atau Mobil" required>
+                <select id="vehicle_type" name="vehicle_type" required>
+                    <option value="" disabled {{ old('vehicle_type') ? '' : 'selected' }}>Pilih jenis kendaraan</option>
+                    <option value="Mobil" {{ old('vehicle_type') === 'Mobil' ? 'selected' : '' }}>Mobil</option>
+                    <option value="Motor" {{ old('vehicle_type') === 'Motor' ? 'selected' : '' }}>Motor</option>
+                </select>
             </div>
 
             <div class="form-group">

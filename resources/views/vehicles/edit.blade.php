@@ -197,8 +197,10 @@
             color: #1e293b;
         }
         input[type="text"],
-        input[type="number"] {
+        input[type="number"],
+        select {
             width: 100%;
+            box-sizing: border-box;
             padding: 10px 14px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
@@ -206,7 +208,8 @@
             background: #ffffff;
             color: #1e293b;
         }
-        input:focus {
+        input:focus,
+        select:focus {
             outline: none;
             border-color: #f97316;
         }
@@ -265,6 +268,10 @@
                     </div>
                 @endif
 
+                @php
+                    $selectedType = old('vehicle_type', $vehicle->vehicle_type);
+                @endphp
+
                 <div class="form-card">
                     <form action="{{ route('vehicles.update', $vehicle->vehicle_id) }}" method="POST">
                         @csrf
@@ -277,7 +284,11 @@
 
                         <div class="form-group">
                             <label for="vehicle_type">Jenis Kendaraan</label>
-                            <input type="text" id="vehicle_type" name="vehicle_type" value="{{ old('vehicle_type', $vehicle->vehicle_type) }}" required>
+                            <select id="vehicle_type" name="vehicle_type" required>
+                                <option value="" disabled {{ $selectedType ? '' : 'selected' }}>Pilih jenis kendaraan</option>
+                                <option value="Mobil" {{ $selectedType === 'Mobil' ? 'selected' : '' }}>Mobil</option>
+                                <option value="Motor" {{ $selectedType === 'Motor' ? 'selected' : '' }}>Motor</option>
+                            </select>
                         </div>
 
                         <div class="form-group">

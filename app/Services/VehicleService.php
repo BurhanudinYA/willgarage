@@ -11,6 +11,7 @@ class VehicleService
     public function listForUser(User $user, int $perPage = 10): LengthAwarePaginator
     {
         return Vehicle::query()
+            ->with('user')
             ->where('user_id', $user->getKey())
             ->latest('vehicle_id')
             ->paginate($perPage);
@@ -36,7 +37,7 @@ class VehicleService
             'year' => (int) $data['year'],
         ]);
 
-        return $vehicle;
+        return $vehicle->fresh();
     }
 
     public function delete(Vehicle $vehicle): void
