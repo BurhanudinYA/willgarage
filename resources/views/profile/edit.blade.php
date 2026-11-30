@@ -1,66 +1,80 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profil - WillGarage</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-100 min-h-screen py-10 text-slate-900">
-    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
-        <div class="bg-[#0f1f38] px-6 py-4 flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-orange-400">Will Garage</p>
-                <h1 class="text-xl font-bold text-white">Edit Profil</h1>
+@extends('layouts.app')
+
+@section('title', 'Edit Profil - WillGarage')
+
+@section('content')
+<div class="container-fluid py-3 px-3 px-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden w-100">
+        <div class="px-4 py-3 d-flex align-items-center justify-content-between" style="background-color: #0f1f38;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="{{ asset('images/logo-wg-light.png') }}" alt="WillGarage" style="height: 36px; width: auto;">
+                <div>
+                    <div class="small fw-semibold text-uppercase" style="color: #fb923c; letter-spacing: 0.05em;">WillGarage</div>
+                    <h1 class="h5 mb-0 fw-bold text-white">Edit Profil</h1>
+                </div>
             </div>
-            <a href="{{ route('profile.show') }}"
-               class="text-sm font-medium text-slate-200 hover:text-orange-400 transition">
+
+            <a href="{{ route('profile.show') }}" class="btn btn-sm btn-outline-light">
                 Kembali
             </a>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" class="p-6 space-y-4">
+        <form action="{{ route('profile.update') }}" method="POST" class="card-body p-4">
             @csrf
             @method('PUT')
 
-            <div>
-                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">Nama Lengkap</label>
-                <input type="text" name="name" value="{{ old('name', $user->name) }}" maxlength="100" required
-                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
+            <div class="mb-3">
+                <label for="name" class="form-label fw-semibold small" style="color: #0f1f38;">Nama Lengkap</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       value="{{ old('name', $user->name) }}"
+                       maxlength="100"
+                       required
+                       class="form-control @error('name') is-invalid @enderror">
                 @error('name')
-                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email', $user->email) }}" maxlength="100" required
-                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
+            <div class="mb-3">
+                <label for="email" class="form-label fw-semibold small" style="color: #0f1f38;">Email</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       value="{{ old('email', $user->email) }}"
+                       maxlength="100"
+                       required
+                       class="form-control @error('email') is-invalid @enderror">
                 @error('email')
-                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-[#0f1f38] mb-1">No. Telepon</label>
-                <input type="text" name="phone" value="{{ old('phone', $user->phone ?? '') }}" maxlength="20"
-                       class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#f97316]">
+            <div class="mb-4">
+                <label for="phone" class="form-label fw-semibold small" style="color: #0f1f38;">No. Telepon</label>
+                <input type="text"
+                       id="phone"
+                       name="phone"
+                       value="{{ old('phone', $user->phone ?? '') }}"
+                       maxlength="20"
+                       class="form-control @error('phone') is-invalid @enderror">
                 @error('phone')
-                    <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
+                    <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <a href="{{ route('profile.show') }}"
-                   class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary">
                     Batal
                 </a>
                 <button type="submit"
-                        class="px-4 py-2 bg-[#f97316] text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition">
+                        class="btn fw-semibold text-white px-4"
+                        style="background-color: #f97316; border-color: #f97316;">
                     Simpan Perubahan
                 </button>
             </div>
         </form>
     </div>
-</body>
-</html>
+</div>
+@endsection
