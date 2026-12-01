@@ -101,8 +101,8 @@
     <h1 class="wg-page-title mb-4">About Us</h1>
 
     <div class="wg-hero-card text-center py-5 px-3 mb-4">
-        @if (file_exists(public_path('images/NAMA_FILE_LOGO.png')))
-            <img src="{{ asset('images/NAMA_FILE_LOGO.png') }}" alt="Logo Will Garage" height="72" class="mb-2">
+        @if (file_exists(public_path('images/logo-wg-dark.png')))
+            <img src="{{ asset('images/logo-wg-dark.png') }}" alt="Logo Will Garage" height="72" class="mb-2">
         @else
             <div class="wg-logo-mark mb-2">WG</div>
         @endif
