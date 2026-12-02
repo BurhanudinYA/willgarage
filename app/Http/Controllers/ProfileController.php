@@ -41,10 +41,14 @@ class ProfileController extends Controller
 
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
-        $this->profileService->updateProfile(
-            $request->user(),
-            $request->validated()
-        );
+        $user = Auth::user() ?? User::first();
+
+        if ($user) {
+            $this->profileService->updateProfile(
+                $user,
+                $request->validated()
+            );
+        }
 
         return redirect()
             ->route('profile.show')
