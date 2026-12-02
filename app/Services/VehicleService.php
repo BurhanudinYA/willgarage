@@ -10,11 +10,15 @@ class VehicleService
 {
     public function listForUser(User $user, int $perPage = 10): LengthAwarePaginator
     {
-        return Vehicle::query()
+        $query = Vehicle::query()
             ->with('user')
-            ->where('user_id', $user->getKey())
-            ->latest('vehicle_id')
-            ->paginate($perPage);
+            ->latest('vehicle_id');
+
+        if ($user->getKey() !== null) {
+            $query->where('user_id', $user->getKey());
+        }
+
+        return $query->paginate($perPage);
     }
 
     public function createForUser(User $user, array $data): Vehicle

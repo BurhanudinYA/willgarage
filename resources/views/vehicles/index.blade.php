@@ -343,7 +343,7 @@
 </head>
 <body>
     @php
-        $rows = (isset($vehicles) && count($vehicles) > 0)
+        $rows = isset($vehicles)
             ? $vehicles
             : collect([
                 (object) [
@@ -428,13 +428,26 @@
                         <div class="sidebar-user-role">{{ auth()->user()->role ?? 'Owner' }}</div>
                     </div>
                 </div>
-                <button type="button" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                </button>
+                @if (\Illuminate\Support\Facades\Route::has('logout'))
+                    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </button>
+                    </form>
+                @else
+                    <button type="button" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                @endif
             </div>
         </aside>
 
@@ -444,7 +457,14 @@
                 <div class="topbar-right">
                     <span class="status-pill">Bengkel Buka (08.00 - 18.00)</span>
                     <a href="#" class="icon-btn" title="Notifikasi">&#128276;</a>
-                    <button type="button" class="signout-btn">Sign Out</button>
+                    @if (\Illuminate\Support\Facades\Route::has('logout'))
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="signout-btn">Sign Out</button>
+                        </form>
+                    @else
+                        <button type="button" class="signout-btn">Sign Out</button>
+                    @endif
                 </div>
             </header>
 
@@ -467,9 +487,9 @@
 
                 <div class="toolbar">
                     <div class="search-filter-group">
-                        <input type="text" class="search-input" placeholder="Cari Plat / Pemilik">
-                        <button type="button" class="filter-btn">
-                            <span>Filter</span>
+                        <input type="text" id="vehicleSearchInput" class="search-input" placeholder="Cari Plat / Pemilik">
+                        <button type="button" id="vehicleFilterBtn" class="filter-btn" title="Filter Tipe Kendaraan">
+                            <span id="vehicleFilterLabel">Filter</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
                             </svg>
@@ -491,12 +511,12 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="vehiclesTableBody">
                             @forelse ($rows as $vehicle)
                                 @php
                                     $vehicleKey = $vehicle->vehicle_id ?? $vehicle->id;
                                 @endphp
-                                <tr>
+                                <tr data-type="{{ strtolower($vehicle->vehicle_type ?? '') }}">
                                     <td>{{ $vehicle->license_plate }}</td>
                                     <td>{{ data_get($vehicle, 'user.name') ?? ($vehicle->owner_name ?? '-') }}</td>
                                     <td>{{ $vehicle->vehicle_type }}</td>
@@ -531,5 +551,61 @@
             </main>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const searchInput = document.getElementById('vehicleSearchInput');
+            const filterBtn = document.getElementById('vehicleFilterBtn');
+            const filterLabel = document.getElementById('vehicleFilterLabel');
+            const tbody = document.getElementById('vehiclesTableBody');
+            if (!tbody) return;
+
+            const dataRows = Array.from(tbody.querySelectorAll('tr[data-type]'));
+            const filterCycle = ['all', 'mobil', 'motor'];
+            const filterText = {
+                all: 'Filter',
+                mobil: 'Filter: Mobil',
+                motor: 'Filter: Motor'
+            };
+            let currentFilterIndex = 0;
+
+            function applyFilter() {
+                const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                const activeType = filterCycle[currentFilterIndex];
+                let visibleCount = 0;
+
+                dataRows.forEach((row) => {
+                    const rowText = row.textContent.toLowerCase();
+                    const rowType = row.getAttribute('data-type') || '';
+                    const matchText = !keyword || rowText.includes(keyword);
+                    const matchType = activeType === 'all' || rowType === activeType;
+                    const show = matchText && matchType;
+                    row.style.display = show ? '' : 'none';
+                    if (show) visibleCount++;
+                });
+
+                const existingEmpty = tbody.querySelector('tr.js-empty-filter');
+                if (existingEmpty) existingEmpty.remove();
+
+                if (dataRows.length > 0 && visibleCount === 0) {
+                    const emptyTr = document.createElement('tr');
+                    emptyTr.className = 'js-empty-filter';
+                    emptyTr.innerHTML = '<td colspan="7" class="empty-row">Data kendaraan tidak ditemukan.</td>';
+                    tbody.appendChild(emptyTr);
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilter);
+            }
+            if (filterBtn && filterLabel) {
+                filterBtn.addEventListener('click', function () {
+                    currentFilterIndex = (currentFilterIndex + 1) % filterCycle.length;
+                    filterLabel.textContent = filterText[filterCycle[currentFilterIndex]];
+                    applyFilter();
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
