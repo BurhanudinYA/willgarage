@@ -423,7 +423,6 @@ function eAttr($value): string
 </head>
 <body class="bg-[#F3F4F6] text-[#111827] antialiased">
 <div class="min-h-screen flex bg-[#F3F4F6]">
-    <!-- Sidebar Kiri -->
     <aside id="wgSidebar" class="wg-sidebar no-print" aria-label="Navigasi Utama">
         <div class="wg-sidebar-nav" data-lenis-prevent>
             <div class="wg-sidebar-top">
@@ -511,9 +510,7 @@ function eAttr($value): string
     </aside>
     <div id="wgSidebarBackdrop" class="wg-sidebar-backdrop"></div>
 
-    <!-- Area Konten Utama -->
     <div class="flex-1 flex flex-col min-w-0">
-        <!-- Top Header Bar -->
         <header class="wg-topbar no-print">
             <div class="wg-topbar-left">
                 <button type="button" id="wgSidebarToggle" class="wg-topbar-menu-btn lg:hidden" aria-label="Buka Menu">
@@ -566,7 +563,6 @@ function eAttr($value): string
             </div>
         </header>
 
-        <!-- Main Riwayat Service Body -->
         <main class="flex-1 px-8 py-7 min-w-0 bg-white">
             <h2 class="text-[26px] font-bold text-[#F97316] tracking-tight mb-6">
                 Riwayat Service
