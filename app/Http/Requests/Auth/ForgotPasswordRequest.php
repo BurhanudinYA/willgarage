@@ -2,24 +2,28 @@
 
 namespace App\Http\Requests\Auth;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class ForgotPasswordRequest extends FormRequest {
-    public function authorize(): bool {
-        return true;
+class ForgotPasswordRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return false;
     }
 
-    public function rules(): array {
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
         return [
-            'email' => ['required', 'string', 'email', 'exists::users,email'],
-        ];
-    }
-
-    public function messages(): array {
-        return [
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
-            'email.exists' => 'Email tersebut tidak terdaftar di sistem WillGarage.',
+            //
         ];
     }
 }
