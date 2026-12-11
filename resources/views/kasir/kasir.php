@@ -49,14 +49,7 @@ $customers = $customers ?? [
     ],
 ];
 
-$defaultCart = $defaultCart ?? [
-    [
-        'id' => 1,
-        'name' => 'Paket Ganti Oli Platinum',
-        'qty' => 1,
-        'price' => 450000,
-    ],
-];
+$defaultCart = $defaultCart ?? [];
 
 $nextInvoice = $nextInvoice ?? ('TRX-' . date('Ymd') . '-001');
 
@@ -750,10 +743,10 @@ function eAttr($value): string
                                 QRIS
                             </button>
                             <button type="button"
-                                    id="pay-btn-Kasbon"
-                                    onclick="selectPayment('Kasbon')"
+                                    id="pay-btn-Transfer"
+                                    onclick="selectPayment('Transfer')"
                                     class="pay-method-btn py-1.5 rounded-md bg-white text-[#111827] text-[11px] font-semibold border border-gray-300 hover:border-[#0B111E] transition">
-                                Kasbon
+                                Transfer    
                             </button>
                         </div>
 
