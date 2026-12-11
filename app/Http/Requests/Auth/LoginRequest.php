@@ -4,9 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class LoginRequests extends FormRequest {
+class LoginRequest extends FormRequest {
     public function authorize(): bool {
-        return true;
+        return true;    
     }
 
     public function rules(): array {

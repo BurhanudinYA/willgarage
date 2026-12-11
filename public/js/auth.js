@@ -39,14 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             validateAuthForm();
         }
-    }
 
-    authForm.addEventListener('submit', function() {
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML =
-                '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>' +
-                    '<span>Memproses...</span>';
-        }
-    });
+        authForm.addEventListener('submit', function() {
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML =
+                    '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>' +
+                        '<span>Memproses...</span>';
+            }
+        });
+    }
 });

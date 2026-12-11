@@ -35,7 +35,7 @@
                 <label for="email" class="form-label text-wg-orange wg-auth-label">Email</label>
 
                 <input type="email" id="email" name="email" class="form-control wg-auth-input" placeholder="Masukkan alamat email"
-                value=" {{ old('email') }} " required autofocus>
+                value="{{ old('email') }}" required autofocus>
                 @error('email')
                     <span class="text-wg-orange wg-auth-error">{{ $message }}</span>
                 @enderror

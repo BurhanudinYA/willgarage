@@ -60,8 +60,7 @@ class AuthController extends Controller {
         $this->authService->logout($request);
 
         return redirect()
-            ->route('login')
-            ->with('status', 'Kamu berhasil keluar dari sistem.');
+            ->route('login');
     }
 
     public function showForgotPasswordForm(): View {

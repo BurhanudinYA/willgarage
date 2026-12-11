@@ -24,12 +24,28 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
+// Route::middleware('auth')->group(function () {
+//     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+//     Route::get('/homepage', function () {
+//         $user = Auth::user();
+
+//         return 'Selamat datang di WillGarage, ' . $user->name . ' (' . $user->role . ')';
+//     })->name('homepage');
+// });
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/homepage', function () {
         $user = Auth::user();
 
-        return 'Selamat datang di WillGarage, ' . $user->name . ' (' . $user->role . ')';
+        return '
+            <p>Selamat datang di WillGarage, ' . e($user->name) . ' (' . e($user->role) . ')</p>
+            <form method="POST" action="' . route('logout') . '">
+                ' . csrf_field() . '
+                <button type="submit">Sign Out</button>
+            </form>
+        ';
     })->name('homepage');
 });
