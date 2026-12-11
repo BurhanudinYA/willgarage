@@ -52,4 +52,8 @@ class AuthService {
             event(new PasswordReset($user));
         });
     }
+
+    public function sendPasswordResetLink(array $credentials): string {
+        return Password::sendResetLink($credentials);
+    }
 }
