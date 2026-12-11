@@ -2,25 +2,29 @@
 
 namespace App\Services;
 
-use App\Models\Service;
 use App\Models\ServiceAppointment;
 use App\Models\ServiceDetail;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ServiceAppointmentService
 {
-    public function getBoardData(): array
+    public function getKanbanBoardData(string $role = 'admin', ?int $userId = null): array
     {
-        $appointments = ServiceAppointment::with(['vehicle.user', 'mechanic', 'serviceDetails.service'])
-            ->where('status', '!=', ServiceAppointment::STATUS_BATAL)
-            ->orderBy('booking_date', 'asc')
-            ->get();
+        $query = ServiceAppointment::with(['vehicle.user', 'mechanic', 'serviceDetails.service'])
+            ->orderBy('booking_date', 'asc');
+
+        if ($role === 'mechanic' && $userId) {
+            $query->where('mechanic_id', $userId);
+        } elseif ($role === 'customer' && $userId) {
+            $query->whereHas('vehicle', fn ($q) => $q->where('user_id', $userId));
+        }
+
+        $appointments = $query->get();
 
         return [
-            'menunggu' => $appointments->where('status', ServiceAppointment::STATUS_MENUNGGU),
-            'dikerjakan' => $appointments->where('status', ServiceAppointment::STATUS_DIKERJAKAN),
-            'selesai' => $appointments->where('status', ServiceAppointment::STATUS_SELESAI),
+            'menunggu'   => $appointments->where('status', 'Menunggu Antrean'),
+            'dikerjakan' => $appointments->where('status', 'Sedang Dikerjakan'),
+            'selesai'    => $appointments->where('status', 'Selesai'),
         ];
     }
 
@@ -28,20 +32,18 @@ class ServiceAppointmentService
     {
         return DB::transaction(function () use ($data) {
             $appointment = ServiceAppointment::create([
-                'vehicle_id' => $data['vehicle_id'],
-                'service_advisor_id' => Auth::id(),
-                'mechanic_id' => $data['mechanic_id'] ?? null,
+                'vehicle_id'   => $data['vehicle_id'],
+                'mechanic_id'  => $data['mechanic_id'] ?? null,
                 'booking_date' => $data['booking_date'],
-                'status' => ServiceAppointment::STATUS_MENUNGGU,
+                'status'       => 'Menunggu Antrean',
             ]);
 
             if (!empty($data['service_id'])) {
-                $service = Service::find($data['service_id']);
                 ServiceDetail::create([
                     'appointment_id' => $appointment->appointment_id,
-                    'service_id' => $data['service_id'],
-                    'quantity' => 1,
-                    'subtotal' => $service ? $service->price : 0,
+                    'service_id'     => $data['service_id'],
+                    'quantity'       => 1,
+                    'subtotal'       => 0,
                 ]);
             }
 
@@ -49,18 +51,9 @@ class ServiceAppointmentService
         });
     }
 
-    public function updateStatus(ServiceAppointment $appointment, array $data): ServiceAppointment
+    public function updateStatus(ServiceAppointment $appointment, string $status): ServiceAppointment
     {
-        return DB::transaction(function () use ($appointment, $data) {
-            $updateData = ['status' => $data['status']];
-
-            if (!empty($data['mechanic_id'])) {
-                $updateData['mechanic_id'] = $data['mechanic_id'];
-            }
-
-            $appointment->update($updateData);
-
-            return $appointment;
-        });
+        $appointment->update(['status' => $status]);
+        return $appointment;
     }
 }
