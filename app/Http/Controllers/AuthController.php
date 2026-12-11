@@ -6,6 +6,7 @@ use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Models\User;
 use App\Services\AuthService;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -79,10 +80,19 @@ class AuthController extends Controller {
             ->with('error', 'Gagal mengirim tautan reset password. Coba beberapa saat lagi.');
     }
 
-    public function showResetPasswordForm(Request $request, string $token): View {
-        return view('auth.reset-password', [
+    public function showResetPasswordForm(Request $request, string $token): View|RedirectResponse {
+        $email = (string) $request->query('email', '');
+        $user = User::where('email', $email)->first();
+
+        if (!$user || !Password::tokenExists($user, $token)) {
+            return redirect()
+                ->route('password.request')
+                ->with('erroe', ' Tautan reset password sudah tidak valid atau telah digunakan.');
+        }
+
+        return view ('auth.reset-password', [
             'token' => $token,
-            'email' => $request->query('email'),
+            'email' => $email,
         ]);
     }
 
