@@ -352,7 +352,7 @@ function eAttr($value): string
         }
 
         .wg-topbar-title {
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: #F97316;
             letter-spacing: -0.025em;
