@@ -7,18 +7,6 @@
 @endpush
 
 @section('content')
-    {{-- Preview Switcher Sementara untuk Cek Tampilan 4 Role RBAC --}}
-    <div class="wg-role-preview-bar" data-wg-reveal>
-        <span class="wg-role-preview-label">Preview Tampilan Role (RBAC):</span>
-        <div class="wg-role-preview-pills">
-            <a href="{{ route('homepage.index', ['role' => 'admin']) }}" class="wg-role-pill {{ $activeRole === 'admin' ? 'is-active' : '' }}">Owner / Admin</a>
-            <a href="{{ route('homepage.index', ['role' => 'service_advisor']) }}" class="wg-role-pill {{ $activeRole === 'service_advisor' ? 'is-active' : '' }}">Service Advisor</a>
-            <a href="{{ route('homepage.index', ['role' => 'mechanic']) }}" class="wg-role-pill {{ $activeRole === 'mechanic' ? 'is-active' : '' }}">Mechanic</a>
-            <a href="{{ route('homepage.index', ['role' => 'customer']) }}" class="wg-role-pill {{ $activeRole === 'customer' ? 'is-active' : '' }}">Customer</a>
-        </div>
-    </div>
-
-    {{-- Welcome Banner --}}
     <section class="wg-welcome-banner" data-wg-reveal>
         <div>
             <span class="wg-overview-badge">{{ $dashboard['badge'] }}</span>
@@ -44,7 +32,6 @@
         </div>
     </section>
 
-    {{-- 4 Stat Cards --}}
     <section class="wg-stats-grid" data-wg-reveal>
         @foreach ($dashboard['stats'] as $stat)
             <article class="wg-stat-card">
@@ -74,7 +61,6 @@
         @endforeach
     </section>
 
-    {{-- Middle Section: Grafik / Ringkasan Operasional + Pit Ready --}}
     <section class="wg-middle-grid" data-wg-reveal>
         <div class="wg-panel-card">
             <h2 class="wg-panel-title">{{ $dashboard['middle_title'] }}</h2>

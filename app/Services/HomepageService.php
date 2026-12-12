@@ -48,7 +48,7 @@ class HomepageService
     {
         $authUser = Auth::user();
 
-        if ($authUser instanceof User && $authUser->role === $role) {
+        if ($authUser instanceof User) {
             return $authUser;
         }
 
