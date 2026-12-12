@@ -111,7 +111,6 @@
         </aside>
     </section>
 
-    {{-- Pit Workshop Table --}}
     <section class="wg-table-card" data-wg-reveal>
         <h2 class="wg-table-title">{{ $dashboard['table_title'] }}</h2>
 
