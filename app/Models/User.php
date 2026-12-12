@@ -5,10 +5,19 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable {
+class User extends Authenticatable
+{
     use Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_SERVICE_ADVISOR = 'service_advisor';
+    public const ROLE_MECHANIC = 'mechanic';
+    public const ROLE_CUSTOMER = 'customer';
+
+    protected $table = 'users';
+
     protected $primaryKey = 'user_id';
+
     protected $fillable = [
         'name',
         'email',
@@ -19,9 +28,20 @@ class User extends Authenticatable {
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 
-    protected function vehicles() {
+    protected function casts(): array {
+        return [
+            'password' => 'hashed',
+        ];
+    }
+
+    public function hasRole(string ...$roles): bool {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function vehicles() {
         return $this->hasMany(Vehicle::class, 'user_id', 'user_id');
     }
 
@@ -33,11 +53,11 @@ class User extends Authenticatable {
         return $this->hasMany(ServiceAppointment::class, 'mechanic_id', 'user_id');
     }
 
-    public function stockLogs(){
+    public function stockLogs() {
         return $this->hasMany(StockLog::class, 'user_id', 'user_id');
     }
 
-    public function transactions(){
+    public function transactions() {
         return $this->hasMany(Transaction::class, 'cashier_id', 'user_id');
     }
 }
