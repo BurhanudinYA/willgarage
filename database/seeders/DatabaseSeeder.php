@@ -14,10 +14,13 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-class DatabaseSeeder extends Seeder {
-    public function run(): void {
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
         $now = Carbon::now('Asia/Jakarta');
 
+        // 1. Users (4 Role RBAC)
         $admin = User::updateOrCreate(
             ['email' => 'admin@willgarage.id'],
             [
@@ -31,7 +34,7 @@ class DatabaseSeeder extends Seeder {
         $advisor = User::updateOrCreate(
             ['email' => 'advisor@willgarage.id'],
             [
-                'name' => 'advisor@willgarage.id',
+                'name' => 'Rio Haryanto',
                 'password' => Hash::make('password123'),
                 'role' => User::ROLE_SERVICE_ADVISOR,
                 'phone' => '081210000002',
@@ -98,6 +101,7 @@ class DatabaseSeeder extends Seeder {
             ]
         );
 
+        // 2. Vehicles
         $vehicle1 = Vehicle::updateOrCreate(
             ['license_plate' => 'B 7 A'],
             [
@@ -138,6 +142,7 @@ class DatabaseSeeder extends Seeder {
             ]
         );
 
+        // 3. Services
         $serviceBerkala = Service::updateOrCreate(
             ['service_name' => 'Servis Berkala 20.000 KM'],
             [
@@ -156,6 +161,7 @@ class DatabaseSeeder extends Seeder {
             ]
         );
 
+        // 4. Spareparts & StockLog
         $oliSintetik = Sparepart::updateOrCreate(
             ['part_code' => 'SP-OIL-001'],
             [
@@ -186,13 +192,14 @@ class DatabaseSeeder extends Seeder {
             ]);
         }
 
+        // 5. Service Appointments (Sesuai kolom migration: tanpa complaint)
         if (ServiceAppointment::count() === 0) {
+            // Pit 1 (Sedang Dikerjakan - Milik Customer 1 & Mechanic 1)
             $app1 = ServiceAppointment::create([
                 'vehicle_id' => $vehicle1->vehicle_id,
                 'service_advisor_id' => $advisor->user_id,
                 'mechanic_id' => $mechanic1->user_id,
                 'booking_date' => $now->copy()->setTime(9, 0),
-                'complaint' => 'Servis rutin 20.000 KM dan penggantian oli sintetik',
                 'status' => 'Sedang Dikerjakan',
             ]);
 
@@ -212,12 +219,12 @@ class DatabaseSeeder extends Seeder {
                 'subtotal' => 2200000,
             ]);
 
+            // Pit 2 (Sedang Dikerjakan - Mechanic 2)
             $app2 = ServiceAppointment::create([
                 'vehicle_id' => $vehicle2->vehicle_id,
                 'service_advisor_id' => $advisor->user_id,
                 'mechanic_id' => $mechanic2->user_id,
                 'booking_date' => $now->copy()->setTime(10, 0),
-                'complaint' => 'Getaran ringan saat pengereman kecepatan tinggi',
                 'status' => 'Sedang Dikerjakan',
             ]);
 
@@ -229,12 +236,12 @@ class DatabaseSeeder extends Seeder {
                 'subtotal' => 3050000,
             ]);
 
+            // Pit 3 (Sedang Dikerjakan - Mechanic 3)
             $app3 = ServiceAppointment::create([
                 'vehicle_id' => $vehicle3->vehicle_id,
                 'service_advisor_id' => $advisor->user_id,
                 'mechanic_id' => $mechanic3->user_id,
                 'booking_date' => $now->copy()->setTime(11, 0),
-                'complaint' => 'Tune up & pengecekan ECU sebelum trackday',
                 'status' => 'Sedang Dikerjakan',
             ]);
 
@@ -246,15 +253,24 @@ class DatabaseSeeder extends Seeder {
                 'subtotal' => 1500000,
             ]);
 
-            ServiceAppointment::create([
+            // Antrean Menunggu (Untuk verifikasi Service Advisor & antrean Mechanic 1)
+            $app4 = ServiceAppointment::create([
                 'vehicle_id' => $vehicle4->vehicle_id,
                 'service_advisor_id' => $advisor->user_id,
                 'mechanic_id' => $mechanic1->user_id,
                 'booking_date' => $now->copy()->setTime(14, 0),
-                'complaint' => 'Pengecekan sistem pengereman & spooring',
                 'status' => 'Menunggu',
             ]);
 
+            ServiceDetail::create([
+                'appointment_id' => $app4->appointment_id,
+                'service_id' => $serviceRem->service_id,
+                'sparepart_id' => null,
+                'quantity' => 1,
+                'subtotal' => 1200000,
+            ]);
+
+            // 6. Transaksi Selesai & Lunas dalam Minggu Ini
             $weeklySamples = [
                 ['daysAgo' => 4, 'total' => 4200000, 'method' => 'Transfer'],
                 ['daysAgo' => 3, 'total' => 6800000, 'method' => 'QRIS'],
@@ -263,29 +279,26 @@ class DatabaseSeeder extends Seeder {
                 ['daysAgo' => 0, 'total' => 8100000, 'method' => 'QRIS'],
             ];
 
-            foreach ($weeklySamples as $idx => $sample) {
-                $txDate = $now->copy()->subDays($sample['daysAgo']);
-                $completedApp = ServiceAppointment::create([
+            foreach ($weeklySamples as $idx =>$sample) {
+                $txDate =$now->copy()->subDays($sample['daysAgo']);$completedApp = ServiceAppointment::create([
                     'vehicle_id' => $vehicle1->vehicle_id,
                     'service_advisor_id' => $advisor->user_id,
                     'mechanic_id' => $mechanic1->user_id,
                     'booking_date' => $txDate,
-                    'complaint' => 'Servis berkala & perawatan komponen #' . ($idx + 1),
                     'status' => 'Selesai',
                 ]);
 
-                $tax = $sample['total'] * 0.11;
+                $tax =$sample['total'] * 0.11;
                 $transaction = new Transaction([
-                    'invoice_number' => 'INV-WG-' . $txDate->format('Ymd') . '-00' . ($idx + 1),
-                    'appointment_id' => $completedApp->appointment_id,
+                    'invoice_number' => 'INV-WG-' . $txDate->format('Ymd') . '-00' . ($idx + 1), 'appointment_id' =>$completedApp->appointment_id,
                     'cashier_id' => $advisor->user_id,
                     'total_amount' => $sample['total'],
                     'tax' => $tax,
-                    'grand_total' => $sample['total'] + $tax,
+                    'grand_total' => $sample['total'] +$tax,
                     'payment_method' => $sample['method'],
                     'payment_status' => 'Lunas',
                 ]);
-                $transaction->created_at = $txDate;
+                $transaction->created_at =$txDate;
                 $transaction->save();
             }
         }

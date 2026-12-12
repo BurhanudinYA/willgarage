@@ -9,28 +9,30 @@ use App\Models\Vehicle;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Suppoer\Facades\Route;
+use Illuminate\Support\Facades\Route;
 
-class HomepageService {
+class HomepageService
+{
     public const TOTAL_PITS = 4;
 
-    public function getDashboardData(string $role): array {
+    public function getDashboardData(string $role): array
+    {
         $currentUser = $this->resolveActiveUser($role);
         $activePitRows = $this->getActivePitWorkshopRows();
         $pitReadyCount = max(0, self::TOTAL_PITS - $activePitRows->count());
 
         return match ($role) {
-            User::ROLE_SERVICE_ADVISOR => $this->buildServiceAdvisorDashboard(
+            'service_advisor' => $this->buildServiceAdvisorDashboard(
                 $currentUser,
                 $activePitRows,
                 $pitReadyCount
             ),
-            User::ROLE_MECHANIC => $this->buildMechanicDashboard(
+            'mechanic' => $this->buildMechanicDashboard(
                 $currentUser,
                 $activePitRows,
                 $pitReadyCount
             ),
-            User::ROLE_CUSTOMER => $this->buildCustomerDashboard(
+            'customer' => $this->buildCustomerDashboard(
                 $currentUser,
                 $pitReadyCount
             ),
@@ -42,7 +44,8 @@ class HomepageService {
         };
     }
 
-    private function resolveActiveUser(string $role): ?user {
+    private function resolveActiveUser(string $role): ?User
+    {
         $authUser = Auth::user();
 
         if ($authUser instanceof User && $authUser->role === $role) {
@@ -52,7 +55,8 @@ class HomepageService {
         return User::where('role', $role)->orderBy('user_id')->first();
     }
 
-    private function buildAdminDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array {
+    private function buildAdminDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array
+    {
         $today = Carbon::today('Asia/Jakarta');
         $startOfMonth = Carbon::now('Asia/Jakarta')->startOfMonth();
         $endOfMonth = Carbon::now('Asia/Jakarta')->endOfMonth();
@@ -65,7 +69,6 @@ class HomepageService {
             ->sum('grand_total');
 
         $pendingQueueCount = ServiceAppointment::whereIn('status', ['Menunggu', 'Sedang Dikerjakan'])->count();
-        firstName:
         $firstName = $this->extractFirstName($user?->name ?? 'Wildan');
 
         return [
@@ -99,7 +102,8 @@ class HomepageService {
         ];
     }
 
-    private function buildServiceAdvisorDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array {
+    private function buildServiceAdvisorDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array
+    {
         $today = Carbon::today('Asia/Jakarta');
 
         $totalVehicles = Vehicle::count();
@@ -163,7 +167,8 @@ class HomepageService {
         ];
     }
 
-    private function buildMechanicDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array {
+    private function buildMechanicDashboard(?User $user, Collection $activePitRows, int $pitReadyCount): array
+    {
         $today = Carbon::today('Asia/Jakarta');
         $mechanicId = $user?->user_id;
 
@@ -195,7 +200,7 @@ class HomepageService {
 
             $description = $serviceNames !== ''
                 ? $serviceNames
-                : ($appointment->complaint ?: 'Pemeriksaan & servis kendaraan terjadwal');
+                : 'Pemeriksaan & servis kendaraan terjadwal';
 
             return [
                 'title' => $prefix . $vehicleName . ' (' . $plate . ')',
@@ -240,12 +245,13 @@ class HomepageService {
         ];
     }
 
-    private function buildCustomerDashboard(?User $user, int $pitReadyCount): array {
+    private function buildCustomerDashboard(?User $user, int $pitReadyCount): array
+    {
         $customerId = $user?->user_id;
 
         $myVehicleCount = Vehicle::when($customerId, fn ($q) => $q->where('user_id', $customerId))->count();
 
-        $myAppointments = ServiceAppointment::with(['vehicle.user', 'mechanic', 'details', 'transaction'])
+        $myAppointments = ServiceAppointment::with(['vehicle.user', 'mechanic', 'details.service', 'transaction'])
             ->whereHas('vehicle', function ($query) use ($customerId) {
                 if ($customerId) {
                     $query->where('user_id', $customerId);
@@ -282,14 +288,20 @@ class HomepageService {
             $pitLabel = $pitMatch ? ' di Pit ' . $pitMatch['pit_no'] : '';
             $mechanicLabel = $primaryActive->mechanic?->name ?? 'Tim Mekanik WillGarage';
 
+            $serviceNames = $primaryActive->details
+                ->pluck('service.service_name')
+                ->filter()
+                ->implode(', ');
+            $serviceLabel = $serviceNames !== '' ? $serviceNames : 'Servis Berkala';
+
             $operationalItems[] = [
                 'title' => ($primaryActive->vehicle?->brand_and_model ?? 'Kendaraan') . ' (' . ($primaryActive->vehicle?->license_plate ?? '-') . ')',
                 'desc' => 'Ditangani oleh ' . $mechanicLabel . $pitLabel,
                 'badge' => $primaryActive->status,
             ];
             $operationalItems[] = [
-                'title' => 'Jadwal & Keluhan Servis',
-                'desc' => Carbon::parse($primaryActive->booking_date)->translatedFormat('d M Y, H:i') . ' WIB • ' . ($primaryActive->complaint ?: 'Servis Berkala'),
+                'title' => 'Jadwal & Layanan Servis',
+                'desc' => Carbon::parse($primaryActive->booking_date)->translatedFormat('d M Y, H:i') . ' WIB • ' . $serviceLabel,
                 'badge' => 'Terjadwal',
             ];
         } else {
