@@ -7,7 +7,7 @@
                 <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
             </svg>
         </button>
-        <a href="{{ route('homepage.index', ['role' => $activeRole]) }}" class="wg-topbar-title">
+        <a href="{{ route('homepage') }}" class="wg-topbar-title">
             Will Garage
         </a>
     </div>
@@ -51,8 +51,11 @@
             </svg>
         </button>
 
-        <a href="{{ Route::has('login') ? route('login') : '#' }}" class="wg-signout-btn">
-            Sign Out
-        </a>
+        <form method="POST" action="{{ route('logout') }}" class="m-0">
+            @csrf
+            <button type="submit" class="wg-signout-btn border-0">
+                Sign Out
+            </button>
+        </form>
     </div>
 </header>

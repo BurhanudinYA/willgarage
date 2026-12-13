@@ -1,0 +1,321 @@
+.wg-welcome-banner {
+    background-color: var(--wg-navy);
+    color: var(--wg-white);
+    border-radius: 20px;
+    padding: 1.5rem 1.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.35rem;
+}
+
+.wg-overview-badge {
+    display: inline-block;
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-orange);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.24rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+}
+
+.wg-welcome-title {
+    color: var(--wg-white);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    line-height: 1.25;
+}
+
+.wg-welcome-subtitle {
+    color: #9CA3AF;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.wg-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.wg-banner-btn {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    border: none;
+    border-radius: 10px;
+    padding: 0.58rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.wg-banner-btn:hover {
+    background-color: var(--wg-orange-hover);
+    color: var(--wg-white);
+}
+
+.wg-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.35rem;
+}
+
+.wg-stat-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 20px;
+    padding: 1.25rem 1.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wg-stat-card:hover {
+    border-color: var(--wg-orange);
+    box-shadow: 0 8px 20px rgba(11, 27, 50, 0.08);
+}
+
+.wg-stat-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--wg-charcoal);
+    margin-bottom: 0.55rem;
+}
+
+.wg-stat-value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--wg-charcoal);
+    line-height: 1.15;
+}
+
+.wg-stat-value.is-currency {
+    font-size: 1.52rem;
+}
+
+.wg-stat-icon {
+    color: var(--wg-charcoal);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wg-middle-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 1.35rem;
+    margin-bottom: 1.35rem;
+}
+
+.wg-panel-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 20px;
+    padding: 1.35rem 1.6rem;
+}
+
+.wg-panel-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+    margin: 0 0 1.15rem;
+}
+
+.wg-chart-bars {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: end;
+    padding-top: 0.25rem;
+}
+
+.wg-chart-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.wg-chart-track {
+    width: 100%;
+    height: 145px;
+    background-color: var(--wg-orange-soft);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+}
+
+.wg-chart-fill {
+    width: 100%;
+    background-color: var(--wg-orange);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wg-chart-day {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--wg-charcoal);
+}
+
+.wg-role-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.wg-role-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+}
+
+.wg-role-summary-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+}
+
+.wg-role-summary-desc {
+    font-size: 0.84rem;
+    color: #4B5563;
+}
+
+.wg-role-summary-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+    background-color: var(--wg-orange-soft);
+    color: var(--wg-orange);
+    white-space: nowrap;
+}
+
+.wg-pit-ready-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 20px;
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.wg-pit-ready-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+    margin: 0;
+}
+
+.wg-pit-ready-number {
+    font-size: 4.35rem;
+    font-weight: 700;
+    color: var(--wg-charcoal);
+    line-height: 1;
+    margin: auto 0;
+}
+
+.wg-table-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 20px;
+    padding: 1.35rem 1.6rem 1rem;
+}
+
+.wg-table-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+    margin: 0 0 1rem;
+}
+
+.wg-workshop-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+}
+
+.wg-workshop-table th {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--wg-navy);
+    text-align: left;
+}
+
+.wg-workshop-table td {
+    font-size: 0.92rem;
+    color: var(--wg-charcoal);
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid #E5E7EB;
+    vertical-align: middle;
+}
+
+.wg-workshop-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.wg-status-text {
+    color: var(--wg-orange);
+    font-weight: 600;
+}
+
+.wg-status-text.is-done {
+    color: #059669;
+}
+
+.wg-status-text.is-waiting {
+    color: #D97706;
+}
+
+@media (max-width: 1199.98px) {
+    .wg-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wg-middle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wg-pit-ready-card {
+        min-height: 175px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wg-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wg-welcome-title {
+        font-size: 1.38rem;
+    }
+
+    .wg-chart-bars {
+        gap: 0.5rem;
+    }
+}

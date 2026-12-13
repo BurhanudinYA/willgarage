@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomepageController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -10,8 +11,8 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::middleware('guest')->group(function() {
+    Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
@@ -27,9 +28,5 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/homepage', function () {
-        $user = Auth::user();
-
-        return 'Selamat datang di WillGarage, ' . $user->name . ' (' . $user->role . ')';
-    })->name('homepage');
+    Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
 });

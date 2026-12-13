@@ -15,14 +15,15 @@
         'customer' => 'Burhanudin Athallah',
     ];
 
-    $displayRole = $roleLabels[$activeRole] ?? 'Owner / Admin';
-    $displayName = auth()->user()->name ?? ($userNames[$activeRole] ?? 'M. Wildan');
+    $currentRole = auth()->user()->role ?? $activeRole;
+    $displayRole = $roleLabels[$currentRole] ?? 'Owner / Admin';
+    $displayName = auth()->user()->name ?? ($userNames[$currentRole] ?? 'M.Wildan');
 
     $mainMenus = [
         [
             'label' => 'Homepage',
-            'url' => route('homepage.index', ['role' => $activeRole]),
-            'active' => request()->routeIs('homepage.*'),
+            'url' => route('homepage'),
+            'active' => request()->routeIs('homepage'),
             'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
         ],
 
@@ -58,7 +59,7 @@
             'label' => 'Spareparts',
             'url' => Route::has('spareparts.index') ? route('spareparts.index') : '#spareparts',
             'active' => request()->routeIs('spareparts.*'),
-            'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
+            'roles' => ['admin', 'service_advisor', 'mechanic'],
         ],
     ];
 
@@ -87,19 +88,19 @@
         ],
 
         [
-            'label' => 'Abous Us',
+            'label' => 'About Us',
             'url' => Route::has('about') ? route('about') : '#about-us',
             'active' => request()->routeIs('about'),
             'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
         ],
     ];
 
-    $visibleFinanceMenus = array_filter($financeMenus, fn ($item) => in_array($activeRole, $item['roles']));
+    $visibleFinanceMenus = array_filter($financeMenus, fn ($item) => in_array($currentRole, $item['roles']));
 @endphp
 
 <aside id="wgSidebar" class="wg-sidebar" aria-label="Navigasi Utama">
     <div class="wg-sidebar-top">
-        <a href="{{ route('homepage.index', ['role' => $activeRole]) }}" class="wg-sidebar-brand">
+        <a href="{{ route('homepage') }}" class="wg-sidebar-brand">
             <img src="{{ asset('images/logo-wg-light.png') }}" alt="WillGarage Logo" class="wg-sidebar-logo">
         </a>
         <button type="button" id="wgSidebarClose" class="wg-sidebar-close d-lg-none" aria-label="Tutup Menu">
@@ -114,7 +115,7 @@
             <span class="wg-sidebar-heading">Main Menu</span>
             <ul class="wg-sidebar-list">
                 @foreach ($mainMenus as $menu)
-                    @if (in_array($activeRole, $menu['roles']))
+                    @if (in_array($currentRole, $menu['roles']))
                         <li>
                             <a href="{{ $menu['url'] }}" class="wg-sidebar-link {{ $menu['active'] ? 'is-active' : '' }}">
                                 <span>{{ $menu['label'] }}</span>
@@ -146,7 +147,7 @@
                 <span class="wg-sidebar-heading">Sistem</span>
                 <ul class="wg-sidebar-list">
                     @foreach ($systemMenus as $menu)
-                        @if (in_array($activeRole, $menu['roles']))
+                        @if (in_array($currentRole, $menu['roles']))
                             <li>
                                 <a href="{{ $menu['url'] }}" class="wg-sidebar-link {{ $menu['active'] ? 'is-active' : '' }}">
                                     <span>{{ $menu['label'] }}</span>
@@ -173,12 +174,15 @@
                 </div>
             </a>
 
-            <a href="{{ Route::has('login') ? route('login') : '#' }}" class="wg-sidebar-logout-icon" title="Sign Out" aria-label="Sign Out">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
-                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
-                </svg>
-            </a>
+            <form method="POST" action="{{ route('logout') }}" class="m-0">
+                @csrf
+                <button type="submit" class="wg-sidebar-logout-icon border-0 bg-transparent p-0" title="Sign Out" aria-label="Sign Out">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
+                        <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
+                    </svg>
+                </button>
+            </form>
         </div>
     </div>
 </aside>
