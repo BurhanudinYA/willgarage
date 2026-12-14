@@ -343,6 +343,7 @@
 </head>
 <body>
     @php
+        $currentFilters = $filters ?? [];
         $rows = isset($vehicles)
             ? $vehicles
             : collect([
@@ -485,18 +486,30 @@
                     </div>
                 @endif
 
-                <div class="toolbar">
+                <form action="{{ route('vehicles.index') }}" method="GET" class="toolbar">
                     <div class="search-filter-group">
-                        <input type="text" id="vehicleSearchInput" class="search-input" placeholder="Cari Plat / Pemilik">
+                        <input
+                            type="text"
+                            id="vehicleSearchInput"
+                            name="search"
+                            value="{{ $currentFilters['search'] ?? '' }}"
+                            class="search-input"
+                            placeholder="Cari Plat / Pemilik / Merk"
+                        >
                         <button type="button" id="vehicleFilterBtn" class="filter-btn" title="Filter Tipe Kendaraan">
                             <span id="vehicleFilterLabel">Filter</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
                             </svg>
                         </button>
+                        <select name="vehicle_type" id="vehicleTypeSelect" class="filter-btn" onchange="this.form.submit()">
+                            <option value="">Semua Tipe</option>
+                            <option value="Mobil" @selected(($currentFilters['vehicle_type'] ?? '') === 'Mobil')>Mobil</option>
+                            <option value="Motor" @selected(($currentFilters['vehicle_type'] ?? '') === 'Motor')>Motor</option>
+                        </select>
                     </div>
                     <a href="{{ route('vehicles.create') }}" class="btn-add">Tambah Kendaraan <span>+</span></a>
-                </div>
+                </form>
 
                 <div class="table-card">
                     <table>
@@ -557,6 +570,7 @@
             const searchInput = document.getElementById('vehicleSearchInput');
             const filterBtn = document.getElementById('vehicleFilterBtn');
             const filterLabel = document.getElementById('vehicleFilterLabel');
+            const typeSelect = document.getElementById('vehicleTypeSelect');
             const tbody = document.getElementById('vehiclesTableBody');
             if (!tbody) return;
 
@@ -601,7 +615,11 @@
             if (filterBtn && filterLabel) {
                 filterBtn.addEventListener('click', function () {
                     currentFilterIndex = (currentFilterIndex + 1) % filterCycle.length;
-                    filterLabel.textContent = filterText[filterCycle[currentFilterIndex]];
+                    const nextType = filterCycle[currentFilterIndex];
+                    filterLabel.textContent = filterText[nextType];
+                    if (typeSelect) {
+                        typeSelect.value = nextType === 'all' ? '' : (nextType === 'mobil' ? 'Mobil' : 'Motor');
+                    }
                     applyFilter();
                 });
             }

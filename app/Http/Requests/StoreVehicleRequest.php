@@ -11,6 +11,21 @@ class StoreVehicleRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'license_plate' => $this->has('license_plate')
+                ? strtoupper(trim((string) $this->input('license_plate')))
+                : null,
+            'vehicle_type' => $this->has('vehicle_type')
+                ? trim((string) $this->input('vehicle_type'))
+                : null,
+            'brand_and_model' => $this->has('brand_and_model')
+                ? trim((string) $this->input('brand_and_model'))
+                : null,
+        ]);
+    }
+
     public function rules(): array
     {
         return [

@@ -400,6 +400,7 @@
 
                 @php
                     $selectedType = old('vehicle_type', $vehicle->vehicle_type);
+                    $currentPhone = old('phone', data_get($vehicle, 'user.phone', ''));
                 @endphp
 
                 <div class="form-card">
@@ -429,6 +430,11 @@
                         <div class="form-group">
                             <label for="year">Tahun</label>
                             <input type="number" id="year" name="year" value="{{ old('year', $vehicle->year) }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">No HP</label>
+                            <input type="text" id="phone" name="phone" value="{{ $currentPhone }}" placeholder="Contoh: 082567198279">
                         </div>
 
                         <button type="submit" class="btn-primary">Simpan Perubahan</button>

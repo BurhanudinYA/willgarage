@@ -9,6 +9,7 @@ use App\Models\Vehicle;
 use App\Services\VehicleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 
 class VehicleController extends Controller
@@ -20,10 +21,14 @@ class VehicleController extends Controller
 
     public function index(Request $request): View
     {
-        $user = $request->user() ?? new User();
-        $vehicles = $this->vehicleService->listForUser($user);
+        $user = $request->user() ?? User::query()->first();
+        $filters = $request->only(['search', 'vehicle_type']);
 
-        return view('vehicles.index', compact('vehicles'));
+        $vehicles = $user
+            ? $this->vehicleService->listForUser($user, $filters)
+            : new LengthAwarePaginator([], 0, 10);
+
+        return view('vehicles.index', compact('vehicles', 'filters'));
     }
 
     public function create(): View
@@ -33,7 +38,13 @@ class VehicleController extends Controller
 
     public function store(StoreVehicleRequest $request): RedirectResponse
     {
-        $user = $request->user() ?? User::query()->first() ?? new User();
+        $user = $request->user() ?? User::query()->first();
+
+        if (!$user) {
+            return back()
+                ->withInput()
+                ->withErrors(['user' => 'Data user belum tersedia di database untuk mengaitkan kendaraan.']);
+        }
 
         $this->vehicleService->createForUser(
             $user,

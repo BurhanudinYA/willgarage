@@ -338,13 +338,26 @@
                         <div class="sidebar-user-role">{{ auth()->user()->role ?? 'Owner' }}</div>
                     </div>
                 </div>
-                <button type="button" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                </button>
+                @if (\Illuminate\Support\Facades\Route::has('logout'))
+                    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </button>
+                    </form>
+                @else
+                    <button type="button" class="sidebar-logout-btn" title="Keluar" aria-label="Keluar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                @endif
             </div>
         </aside>
 
@@ -354,16 +367,21 @@
                 <div class="topbar-right">
                     <span class="status-pill">Bengkel Buka (08.00 - 18.00)</span>
                     <a href="#" class="icon-btn" title="Notifikasi">&#128276;</a>
-                    <button type="button" class="signout-btn">Sign Out</button>
+                    @if (\Illuminate\Support\Facades\Route::has('logout'))
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="signout-btn">Sign Out</button>
+                        </form>
+                    @else
+                        <button type="button" class="signout-btn">Sign Out</button>
+                    @endif
                 </div>
             </header>
 
             <main class="content">
                 <div class="page-header">
                     <h1 class="page-heading">Tambah Kendaraan</h1>
-                    <div class="header-actions">
-                        <a href="{{ route('vehicles.index') }}" class="btn-secondary">Kembali ke Daftar</a>
-                    </div>
+                    <a href="{{ route('vehicles.index') }}" class="btn-secondary">Kembali</a>
                 </div>
 
                 @if ($errors->any())
@@ -381,27 +399,50 @@
                         @csrf
 
                         <div class="form-group">
-                            <label for="license_plate">Plat Nomor</label>
-                            <input type="text" id="license_plate" name="license_plate" value="{{ old('license_plate') }}" placeholder="Contoh: D 1234 ABC" required>
+                            <label for="license_plate">Nomor Plat</label>
+                            <input
+                                type="text"
+                                id="license_plate"
+                                name="license_plate"
+                                value="{{ old('license_plate') }}"
+                                placeholder="Contoh: B 1234 ABC"
+                                required
+                            >
                         </div>
 
                         <div class="form-group">
-                            <label for="vehicle_type">Jenis Kendaraan</label>
+                            <label for="vehicle_type">Tipe Kendaraan</label>
                             <select id="vehicle_type" name="vehicle_type" required>
-                                <option value="" disabled {{ old('vehicle_type') ? '' : 'selected' }}>Pilih jenis kendaraan</option>
-                                <option value="Mobil" {{ old('vehicle_type') === 'Mobil' ? 'selected' : '' }}>Mobil</option>
-                                <option value="Motor" {{ old('vehicle_type') === 'Motor' ? 'selected' : '' }}>Motor</option>
+                                <option value="">-- Pilih Tipe Kendaraan --</option>
+                                <option value="Mobil" @selected(old('vehicle_type') === 'Mobil')>Mobil</option>
+                                <option value="Motor" @selected(old('vehicle_type') === 'Motor')>Motor</option>
                             </select>
                         </div>
 
                         <div class="form-group">
                             <label for="brand_and_model">Merk &amp; Model</label>
-                            <input type="text" id="brand_and_model" name="brand_and_model" value="{{ old('brand_and_model') }}" placeholder="Contoh: Honda Vario 160" required>
+                            <input
+                                type="text"
+                                id="brand_and_model"
+                                name="brand_and_model"
+                                value="{{ old('brand_and_model') }}"
+                                placeholder="Contoh: Toyota Avanza"
+                                required
+                            >
                         </div>
 
                         <div class="form-group">
                             <label for="year">Tahun</label>
-                            <input type="number" id="year" name="year" value="{{ old('year') }}" placeholder="Contoh: 2023" required>
+                            <input
+                                type="number"
+                                id="year"
+                                name="year"
+                                value="{{ old('year') }}"
+                                min="1900"
+                                max="{{ date('Y') + 1 }}"
+                                placeholder="Contoh: 2020"
+                                required
+                            >
                         </div>
 
                         <button type="submit" class="btn-primary">Simpan Kendaraan</button>
