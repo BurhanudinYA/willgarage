@@ -34,7 +34,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
 
     Route::get('/kasir', [KasirController::class, 'kasir'])->name('kasir.index');
-    Route::get('/riwayat-servis', [RiwayatServisController::class, 'index'])->name('riwayat-servis.index');
 
     Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');

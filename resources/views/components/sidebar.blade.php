@@ -66,15 +66,15 @@
     $financeMenus = [
         [
             'label' => 'Kasir',
-            'url' => Route::has('cashier.index') ? route('cashier.index') : '#kasir',
-            'active' => request()->routeIs('cashier.*'),
+            'url' => Route::has('kasir.index') ? route('kasir.index') : '#kasir',
+            'active' => request()->routeIs('kasir.*'),
             'roles' => ['admin', 'service_advisor'],
         ],
 
         [
             'label' => 'Transaksi',
             'url' => Route::has('transaksi.index') ? route('transaksi.index') : '#transaksi',
-            'active' => request()->routeIs('.*'),
+            'active' => request()->routeIs('transaksi.*'),
             'roles' => ['admin', 'service_advisor'],
         ],
     ];
