@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomepageController;
+use App\Http\Controllers\KasirController;
+use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -11,7 +13,7 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-Route::middleware('guest')->group(function() {
+Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 
@@ -30,10 +32,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
 });
-=======
-use App\Http\Controllers\KasirController;
-use App\Http\Controllers\TransaksiController;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
 
