@@ -1,0 +1,263 @@
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.wg-sidebar {
+    width: 15rem;
+    flex-shrink: 0;
+    background-color: #0B111E;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    user-select: none;
+    border-right: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+.wg-sidebar-top {
+    padding: 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.6);
+    position: relative;
+}
+
+.wg-sidebar-logo {
+    height: 3.25rem;
+    width: auto;
+    object-fit: contain;
+}
+
+.wg-sidebar-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    color: #cbd5e1;
+    padding: 0.25rem;
+}
+
+.wg-sidebar-nav {
+    flex: 1;
+    font-size: 0.875rem;
+}
+
+.wg-sidebar-group {
+    padding: 1rem;
+}
+
+.wg-sidebar-heading {
+    display: block;
+    margin-bottom: 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #F97316;
+}
+
+.wg-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.wg-sidebar-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    color: #f1f5f9;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.wg-sidebar-link:hover {
+    color: #F97316;
+}
+
+.wg-sidebar-link.is-active {
+    background-color: #F97316;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.wg-sidebar-divider {
+    border-top: 1px solid rgba(71, 85, 105, 0.6);
+}
+
+.wg-sidebar-footer {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid rgba(71, 85, 105, 0.6);
+}
+
+.wg-user-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.wg-user-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    text-decoration: none;
+}
+
+.wg-user-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+}
+
+.wg-user-meta {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.wg-user-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wg-user-role {
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: #F97316;
+}
+
+.wg-sidebar-logout-icon {
+    color: #F97316;
+    padding: 0.25rem;
+    flex-shrink: 0;
+}
+
+.wg-sidebar-logout-icon:hover {
+    color: #FB923C;
+}
+
+.wg-sidebar-backdrop {
+    display: none;
+}
+
+.wg-topbar {
+    height: 96px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.wg-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.wg-topbar-menu-btn {
+    color: #111827;
+    padding: 0.25rem;
+}
+
+.wg-topbar-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #F97316;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+}
+
+.wg-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.wg-status-pill {
+    padding: 0.375rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #F97316;
+}
+
+.wg-status-pill.is-closed {
+    background-color: #4b5563;
+}
+
+.wg-notif-btn {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: #F97316;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.wg-notif-btn:hover {
+    background-color: #EA580C;
+}
+
+.wg-signout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.375rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: #F97316;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.wg-signout-btn:hover {
+    background-color: #EA580C;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #wgStrukPrintArea,
+    #wgStrukPrintArea * {
+        visibility: visible;
+    }
+
+    #wgStrukPrintArea {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

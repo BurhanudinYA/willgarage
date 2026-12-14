@@ -131,7 +131,7 @@ $financeMenus = [
         'url' => Route::has('cashier.index')
             ? route('cashier.index')
             : (Route::has('kasir.index') ? route('kasir.index') : '#kasir'),
-        'active' => $routeIs(['cashier.*', 'kasir.*']),
+        'active' => $routeIs(['cashier.*', 'kasir.*']) || $currentRouteName === '',
         'roles' => ['admin', 'service_advisor'],
     ],
     [
@@ -187,249 +187,7 @@ function eAttr($value): string
     <title>Kasir - Will Garage</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .wg-sidebar {
-            width: 15rem;
-            flex-shrink: 0;
-            background-color: #0B111E;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            user-select: none;
-            border-right: 1px solid rgba(51, 65, 85, 0.6);
-        }
-
-        .wg-sidebar-top {
-            padding: 1.25rem 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid rgba(71, 85, 105, 0.6);
-            position: relative;
-        }
-
-        .wg-sidebar-logo {
-            height: 3.25rem;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .wg-sidebar-close {
-            position: absolute;
-            right: 0.75rem;
-            top: 0.75rem;
-            color: #cbd5e1;
-            padding: 0.25rem;
-        }
-
-        .wg-sidebar-nav {
-            flex: 1;
-            font-size: 0.875rem;
-        }
-
-        .wg-sidebar-group {
-            padding: 1rem;
-        }
-
-        .wg-sidebar-heading {
-            display: block;
-            margin-bottom: 0.625rem;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            color: #F97316;
-        }
-
-        .wg-sidebar-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            text-align: center;
-        }
-
-        .wg-sidebar-link {
-            display: block;
-            padding: 0.375rem 0.75rem;
-            border-radius: 0.5rem;
-            color: #f1f5f9;
-            transition: color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .wg-sidebar-link:hover {
-            color: #F97316;
-        }
-
-        .wg-sidebar-link.is-active {
-            background-color: #F97316;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .wg-sidebar-divider {
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-sidebar-footer {
-            padding: 0.875rem 1rem;
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-user-profile {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .wg-user-profile-link {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            min-width: 0;
-            text-decoration: none;
-        }
-
-        .wg-user-avatar {
-            width: 2rem;
-            height: 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: #ffffff;
-        }
-
-        .wg-user-meta {
-            min-width: 0;
-            line-height: 1.25;
-        }
-
-        .wg-user-name {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wg-user-role {
-            font-size: 0.625rem;
-            font-weight: 500;
-            color: #F97316;
-        }
-
-        .wg-sidebar-logout-icon {
-            color: #F97316;
-            padding: 0.25rem;
-            flex-shrink: 0;
-        }
-
-        .wg-sidebar-logout-icon:hover {
-            color: #FB923C;
-        }
-
-        .wg-sidebar-backdrop {
-            display: none;
-        }
-
-        .wg-topbar {
-            height: 96px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #d1d5db;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .wg-topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .wg-topbar-menu-btn {
-            color: #111827;
-            padding: 0.25rem;
-        }
-
-        .wg-topbar-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #F97316;
-            letter-spacing: -0.025em;
-            text-decoration: none;
-        }
-
-        .wg-topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-        }
-
-        .wg-status-pill {
-            padding: 0.375rem 1rem;
-            border-radius: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #ffffff;
-            background-color: #F97316;
-        }
-
-        .wg-status-pill.is-closed {
-            background-color: #4b5563;
-        }
-
-        .wg-notif-btn {
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-notif-btn:hover {
-            background-color: #EA580C;
-        }
-
-        .wg-signout-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.375rem 1.25rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-signout-btn:hover {
-            background-color: #EA580C;
-        }
-
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="<?= eAttr(asset('css/kasir.css')); ?>">
 </head>
 <body class="bg-[#F3F4F6] text-[#111827] antialiased">
 <div class="min-h-screen flex bg-[#F3F4F6]">
@@ -578,7 +336,7 @@ function eAttr($value): string
 
         <!-- Main POS Body -->
         <main class="flex-1 px-7 py-6">
-            <h2 class="text-[20px] font-bold text-[#F97316] tracking-tight mb-4">
+            <h2 class="no-print text-[20px] font-bold text-[#F97316] tracking-tight mb-4">
                 Point Of Sales (POS) Kasir
             </h2>
 
@@ -606,9 +364,9 @@ function eAttr($value): string
 
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
                 <!-- Kolom Kiri: Search, Filter & Katalog Item -->
-                <div class="xl:col-span-8 space-y-4">
+                <div class="no-print xl:col-span-8 space-y-4">
                     <!-- Search & Filter Bar -->
-                    <div class="no-print bg-white border border-gray-300 rounded-lg p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div class="bg-white border border-gray-300 rounded-lg p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                         <div class="flex-1 flex items-center bg-[#F97316] rounded-md px-3 py-1.5 text-white">
                             <input type="text"
                                    id="search-item"
@@ -671,92 +429,96 @@ function eAttr($value): string
 
                 <!-- Kolom Kanan: Keranjang Belanja & Pembayaran -->
                 <div class="xl:col-span-4">
-                    <form action="<?= eAttr($checkoutAction); ?>"
-                          method="POST"
-                          id="pos-checkout-form"
-                          class="bg-white border border-gray-300 rounded-lg p-4 space-y-3.5">
-                        <input type="hidden" name="_token" value="<?= eAttr(csrf_token()); ?>">
-                        <input type="hidden" name="invoice_number" value="<?= eAttr($nextInvoice); ?>">
-                        <input type="hidden" name="appointment_id" id="form-appointment-id" value="1">
-                        <input type="hidden" name="total_amount" id="form-total-amount" value="0">
-                        <input type="hidden" name="tax" id="form-tax" value="0">
-                        <input type="hidden" name="payment_method" id="form-payment-method" value="Cash">
-                        <input type="hidden" name="paid_amount" id="form-paid-amount" value="0">
+                    <div id="wgStrukPrintArea">
+                        <form action="<?= eAttr($checkoutAction); ?>"
+                              method="POST"
+                              id="pos-checkout-form"
+                              class="bg-white border border-gray-300 rounded-lg p-4 space-y-3.5">
+                            <input type="hidden" name="_token" value="<?= eAttr(csrf_token()); ?>">
+                            <input type="hidden" name="invoice_number" value="<?= eAttr($nextInvoice); ?>">
+                            <input type="hidden" name="appointment_id" id="form-appointment-id" value="1">
+                            <input type="hidden" name="total_amount" id="form-total-amount" value="0">
+                            <input type="hidden" name="tax" id="form-tax" value="0">
+                            <input type="hidden" name="payment_method" id="form-payment-method" value="Cash">
+                            <input type="hidden" name="paid_amount" id="form-paid-amount" value="0">
 
-                        <!-- Header Keranjang -->
-                        <div class="flex items-center justify-between pb-2 border-b border-gray-200">
-                            <h3 class="text-[13px] font-bold text-[#111827]">Keranjang Belanja</h3>
-                            <button type="button"
-                                    onclick="resetCart()"
-                                    class="no-print text-[11px] font-semibold text-[#F97316] hover:text-[#EA580C] transition">
-                                Reset
-                            </button>
-                        </div>
-
-                        <!-- Pilih Pelanggan / Mobil -->
-                        <div>
-                            <label for="customer-select" class="block text-[9px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
-                                PILIH PELANGGAN / MOBIL
-                            </label>
-                            <select id="customer-select"
-                                    onchange="document.getElementById('form-appointment-id').value = this.value;"
-                                    class="w-full rounded-md bg-[#0B111E] text-white text-[11px] font-semibold px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#F97316]">
-                                <?php foreach ($customers as $cust): ?>
-                                    <option value="<?= (int) $cust['id']; ?>">
-                                        <?= eAttr($cust['label']); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-
-                        <!-- Daftar Item Keranjang -->
-                        <div id="cart-items-list" class="space-y-2.5 py-2 border-b border-gray-200 min-h-[52px]"></div>
-
-                        <!-- Ringkasan Harga -->
-                        <div class="space-y-1.5 text-[11px] pt-1">
-                            <div class="flex items-center justify-between">
-                                <span class="text-gray-600 font-medium">Subtotal</span>
-                                <span id="summary-subtotal" class="font-bold text-[#111827]">Rp 0</span>
+                            <!-- Header Keranjang -->
+                            <div class="flex items-center justify-between pb-2 border-b border-gray-200">
+                                <div>
+                                    <h3 class="text-[13px] font-bold text-[#111827]">Keranjang Belanja</h3>
+                                    <div class="text-[10px] text-gray-500"><?= eAttr($nextInvoice); ?></div>
+                                </div>
+                                <button type="button"
+                                        onclick="resetCart()"
+                                        class="no-print text-[11px] font-semibold text-[#F97316] hover:text-[#EA580C] transition">
+                                    Reset
+                                </button>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-gray-600 font-medium">Pajak PPN (11%)</span>
-                                <span id="summary-tax" class="font-semibold text-gray-700">Rp 0</span>
-                            </div>
-                            <div class="flex items-center justify-between pt-1.5 border-t border-gray-200 text-[13px]">
-                                <span class="font-bold text-[#111827]">Total Bayar</span>
-                                <span id="summary-grand-total" class="font-extrabold text-[#F97316]">Rp 0</span>
-                            </div>
-                        </div>
 
-                        <!-- Metode Pembayaran -->
-                        <div class="no-print grid grid-cols-3 gap-2 pt-1">
-                            <button type="button"
-                                    id="pay-btn-Cash"
-                                    onclick="selectPayment('Cash')"
-                                    class="pay-method-btn py-1.5 rounded-md bg-[#0B111E] text-white text-[11px] font-semibold border border-[#0B111E] transition">
-                                Cash
-                            </button>
-                            <button type="button"
-                                    id="pay-btn-QRIS"
-                                    onclick="selectPayment('QRIS')"
-                                    class="pay-method-btn py-1.5 rounded-md bg-white text-[#111827] text-[11px] font-semibold border border-gray-300 hover:border-[#0B111E] transition">
-                                QRIS
-                            </button>
-                            <button type="button"
-                                    id="pay-btn-Transfer"
-                                    onclick="selectPayment('Transfer')"
-                                    class="pay-method-btn py-1.5 rounded-md bg-white text-[#111827] text-[11px] font-semibold border border-gray-300 hover:border-[#0B111E] transition">
-                                Transfer    
-                            </button>
-                        </div>
+                            <!-- Pilih Pelanggan / Mobil -->
+                            <div>
+                                <label for="customer-select" class="block text-[9px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                                    PILIH PELANGGAN / MOBIL
+                                </label>
+                                <select id="customer-select"
+                                        onchange="document.getElementById('form-appointment-id').value = this.value;"
+                                        class="w-full rounded-md bg-[#0B111E] text-white text-[11px] font-semibold px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#F97316]">
+                                    <?php foreach ($customers as $cust): ?>
+                                        <option value="<?= (int) $cust['id']; ?>">
+                                            <?= eAttr($cust['label']); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
 
-                        <!-- Tombol Submit -->
-                        <button type="submit"
-                                onclick="prepareCheckoutAndPrint()"
-                                class="no-print w-full py-2.5 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-[12px] font-bold transition shadow-xs">
-                            Bayar &amp; Cetak Struk
-                        </button>
-                    </form>
+                            <!-- Daftar Item Keranjang -->
+                            <div id="cart-items-list" class="space-y-2.5 py-2 border-b border-gray-200 min-h-[52px]"></div>
+
+                            <!-- Ringkasan Harga -->
+                            <div class="space-y-1.5 text-[11px] pt-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 font-medium">Subtotal</span>
+                                    <span id="summary-subtotal" class="font-bold text-[#111827]">Rp 0</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 font-medium">Pajak PPN (11%)</span>
+                                    <span id="summary-tax" class="font-semibold text-gray-700">Rp 0</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-1.5 border-t border-gray-200 text-[13px]">
+                                    <span class="font-bold text-[#111827]">Total Bayar</span>
+                                    <span id="summary-grand-total" class="font-extrabold text-[#F97316]">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Metode Pembayaran -->
+                            <div class="no-print grid grid-cols-3 gap-2 pt-1">
+                                <button type="button"
+                                        id="pay-btn-Cash"
+                                        onclick="selectPayment('Cash')"
+                                        class="pay-method-btn py-1.5 rounded-md bg-[#0B111E] text-white text-[11px] font-semibold border border-[#0B111E] transition">
+                                    Cash
+                                </button>
+                                <button type="button"
+                                        id="pay-btn-QRIS"
+                                        onclick="selectPayment('QRIS')"
+                                        class="pay-method-btn py-1.5 rounded-md bg-white text-[#111827] text-[11px] font-semibold border border-gray-300 hover:border-[#0B111E] transition">
+                                    QRIS
+                                </button>
+                                <button type="button"
+                                        id="pay-btn-Transfer"
+                                        onclick="selectPayment('Transfer')"
+                                        class="pay-method-btn py-1.5 rounded-md bg-white text-[#111827] text-[11px] font-semibold border border-gray-300 hover:border-[#0B111E] transition">
+                                    Transfer
+                                </button>
+                            </div>
+
+                            <!-- Tombol Submit -->
+                            <button type="submit"
+                                    class="no-print w-full py-2.5 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-[12px] font-bold transition shadow-xs">
+                                Bayar &amp; Cetak Struk
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </main>
@@ -858,9 +620,9 @@ function eAttr($value): string
                     <div class="min-w-0">
                         <div class="text-[11px] font-bold text-[#111827] truncate">${item.name}</div>
                         <div class="flex items-center gap-1.5 text-[10px] text-gray-500 mt-0.5">
-                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-4 h-4 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold leading-none">-</button>
+                            <button type="button" onclick="changeQty(${idx}, -1)" class="no-print w-4 h-4 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold leading-none">-</button>
                             <span>${item.qty}x ${formatRupiah(item.price).replace('Rp ', 'Rp')}</span>
-                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-4 h-4 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold leading-none">+</button>
+                            <button type="button" onclick="changeQty(${idx}, 1)" class="no-print w-4 h-4 rounded bg-gray-100 hover:bg-gray-200 text-[#111827] font-bold leading-none">+</button>
                         </div>
                     </div>
                     <div class="text-[11px] font-bold text-[#111827] whitespace-nowrap">
@@ -883,12 +645,12 @@ function eAttr($value): string
         document.getElementById('form-paid-amount').value = grandTotal;
     }
 
-    function prepareCheckoutAndPrint() {
+    document.getElementById('pos-checkout-form').addEventListener('submit', function () {
         renderCart();
         setTimeout(() => {
             window.print();
-        }, 100);
-    }
+        }, 150);
+    });
 
     renderCart();
 </script>
