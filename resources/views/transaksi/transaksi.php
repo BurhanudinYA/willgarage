@@ -155,249 +155,7 @@ function eAttr($value): string
     <title>Transaksi - Will Garage</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .wg-sidebar {
-            width: 15rem;
-            flex-shrink: 0;
-            background-color: #0B111E;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            user-select: none;
-            border-right: 1px solid rgba(51, 65, 85, 0.6);
-        }
-
-        .wg-sidebar-top {
-            padding: 1.25rem 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid rgba(71, 85, 105, 0.6);
-            position: relative;
-        }
-
-        .wg-sidebar-logo {
-            height: 3.25rem;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .wg-sidebar-close {
-            position: absolute;
-            right: 0.75rem;
-            top: 0.75rem;
-            color: #cbd5e1;
-            padding: 0.25rem;
-        }
-
-        .wg-sidebar-nav {
-            flex: 1;
-            font-size: 0.875rem;
-        }
-
-        .wg-sidebar-group {
-            padding: 1rem;
-        }
-
-        .wg-sidebar-heading {
-            display: block;
-            margin-bottom: 0.625rem;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            color: #F97316;
-        }
-
-        .wg-sidebar-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            text-align: center;
-        }
-
-        .wg-sidebar-link {
-            display: block;
-            padding: 0.375rem 0.75rem;
-            border-radius: 0.5rem;
-            color: #f1f5f9;
-            transition: color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .wg-sidebar-link:hover {
-            color: #F97316;
-        }
-
-        .wg-sidebar-link.is-active {
-            background-color: #F97316;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .wg-sidebar-divider {
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-sidebar-footer {
-            padding: 0.875rem 1rem;
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-user-profile {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .wg-user-profile-link {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            min-width: 0;
-            text-decoration: none;
-        }
-
-        .wg-user-avatar {
-            width: 2rem;
-            height: 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: #ffffff;
-        }
-
-        .wg-user-meta {
-            min-width: 0;
-            line-height: 1.25;
-        }
-
-        .wg-user-name {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wg-user-role {
-            font-size: 0.625rem;
-            font-weight: 500;
-            color: #F97316;
-        }
-
-        .wg-sidebar-logout-icon {
-            color: #F97316;
-            padding: 0.25rem;
-            flex-shrink: 0;
-        }
-
-        .wg-sidebar-logout-icon:hover {
-            color: #FB923C;
-        }
-
-        .wg-sidebar-backdrop {
-            display: none;
-        }
-
-        .wg-topbar {
-            height: 96px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #d1d5db;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .wg-topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .wg-topbar-menu-btn {
-            color: #111827;
-            padding: 0.25rem;
-        }
-
-        .wg-topbar-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #F97316;
-            letter-spacing: -0.025em;
-            text-decoration: none;
-        }
-
-        .wg-topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-        }
-
-        .wg-status-pill {
-            padding: 0.375rem 1rem;
-            border-radius: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #ffffff;
-            background-color: #F97316;
-        }
-
-        .wg-status-pill.is-closed {
-            background-color: #4b5563;
-        }
-
-        .wg-notif-btn {
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-notif-btn:hover {
-            background-color: #EA580C;
-        }
-
-        .wg-signout-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.375rem 1.25rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-signout-btn:hover {
-            background-color: #EA580C;
-        }
-
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="<?= eAttr(asset('css/transaksi.css')); ?>">
 </head>
 <body class="bg-[#F3F4F6] text-[#111827] antialiased">
 <div class="min-h-screen flex bg-[#F3F4F6]">
@@ -596,27 +354,43 @@ function eAttr($value): string
                         <tbody class="text-[12px] text-[#111827]">
                             <?php foreach ($rows as $row): ?>
                                 <?php
-                                    $invoice = $row->invoice_number ?? '-';
-                                    $waktu = $row->time_label ?? (isset($row->created_at) ? \Carbon\Carbon::parse($row->created_at)->format('d - H.i') : '-');
+                                    $invoice   = $row->invoice_number ?? '-';
+                                    $waktu     = $row->time_label ?? (isset($row->created_at) ? \Carbon\Carbon::parse($row->created_at)->format('d - H.i') : '-');
                                     $pelanggan = strtoupper($row->customer_name ?? ($row->appointment->vehicle->owner_name ?? ($row->appointment->customer_name ?? 'PELANGGAN')));
-                                    $metode = strtoupper($row->payment_method ?? '-');
-                                    $nominal = $row->subtotal_label ?? number_format((float) ($row->total_amount ?? ($row->grand_total ?? 0)), 0, ',', '.');
+                                    $metode    = strtoupper($row->payment_method ?? '-');
+                                    $nominal   = $row->subtotal_label ?? number_format((float) ($row->total_amount ?? ($row->grand_total ?? 0)), 0, ',', '.');
                                     $rawStatus = strtoupper($row->payment_status ?? 'SUKSES');
-                                    $status = $rawStatus === 'LUNAS' ? 'SUKSES' : $rawStatus;
+                                    $status    = $rawStatus === 'LUNAS' ? 'SUKSES' : $rawStatus;
+
+                                    $spkDisplay = $row->spk_number ?? $invoice;
+                                    $plat       = strtoupper($row->appointment->vehicle->license_plate ?? ($row->license_plate ?? '-'));
+                                    $mobil      = strtoupper($row->appointment->vehicle->model ?? ($row->vehicle_name ?? $pelanggan));
+                                    $mekanik    = strtoupper($row->mechanic_name ?? ($row->appointment->mechanic->name ?? $metode));
                                 ?>
                                 <tr class="hover:bg-gray-50/70 transition">
                                     <td class="py-4 px-5 font-medium whitespace-nowrap"><?= eAttr($invoice); ?></td>
                                     <td class="py-4 px-5 whitespace-nowrap"><?= eAttr($waktu); ?></td>
                                     <td class="py-4 px-5 font-medium whitespace-nowrap"><?= eAttr($pelanggan); ?></td>
                                     <td class="py-4 px-5 whitespace-nowrap"><?= eAttr($metode); ?></td>
-                                    <td class="py-4 px-5 whitespace-nowrap"><?= eAttr($nominal); ?></td>
+                                    <td class="py-4 px-5 whitespace-nowrap">Rp <?= eAttr($nominal); ?></td>
                                     <td class="py-4 px-5 font-semibold whitespace-nowrap"><?= eAttr($status); ?></td>
                                     <td class="py-4 px-5 text-right whitespace-nowrap">
-                                        <a href="<?= eAttr($transaksiIndexUrl); ?>?invoice=<?= urlencode($invoice); ?>"
-                                           class="inline-flex items-center justify-center gap-1.5 px-5 py-1.5 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-[12px] font-semibold transition shadow-xs">
-                                            <span>+</span>
-                                            <span>Restock</span>
-                                        </a>
+                                        <button type="button"
+                                                onclick='openInvoiceModal(<?= json_encode([
+                                                    "invoice"   => $invoice,
+                                                    "waktu"     => $waktu,
+                                                    "pelanggan" => $pelanggan,
+                                                    "metode"    => $metode,
+                                                    "spk"       => $spkDisplay,
+                                                    "plat"      => $plat,
+                                                    "mobil"     => $mobil,
+                                                    "mekanik"   => $mekanik,
+                                                    "total"     => "Rp " . $nominal,
+                                                    "status"    => $status,
+                                                ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'
+                                                class="px-5 py-1.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[11px] font-medium transition">
+                                            Preview Invoice
+                                        </button>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -627,5 +401,104 @@ function eAttr($value): string
         </main>
     </div>
 </div>
+
+<!-- Modal Preview Invoice -->
+<div id="wgInvoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div id="wgInvoicePrintArea" class="w-full max-w-lg rounded-lg bg-white border border-gray-300 shadow-xl p-6 text-[#111827]">
+        <div class="flex items-start justify-between border-b border-gray-200 pb-4 mb-4">
+            <div>
+                <h3 class="text-lg font-bold text-[#F97316]">Will Garage</h3>
+                <p class="text-xs text-gray-500">Bukti Transaksi / Preview Invoice</p>
+            </div>
+            <div class="text-right">
+                <div id="modalInvoice" class="text-sm font-bold text-gray-900">-</div>
+                <div id="modalWaktu" class="text-xs text-gray-500">-</div>
+            </div>
+        </div>
+
+        <div class="space-y-2 text-xs mb-5">
+            <div class="flex justify-between">
+                <span class="text-gray-500">Nama Pelanggan</span>
+                <span id="modalPelanggan" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">Metode Pembayaran</span>
+                <span id="modalMetode" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">No. SPK</span>
+                <span id="modalSpk" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">No. Plat</span>
+                <span id="modalPlat" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">Kendaraan</span>
+                <span id="modalMobil" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">Mekanik</span>
+                <span id="modalMekanik" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-500">Status</span>
+                <span id="modalStatus" class="font-semibold">-</span>
+            </div>
+        </div>
+
+        <div class="border-t border-b border-dashed border-gray-300 py-3 mb-5 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-gray-700">Total</span>
+            <span id="modalTotal" class="text-base font-extrabold text-[#F97316]">Rp 0</span>
+        </div>
+
+        <div class="no-print-modal flex items-center justify-end gap-2">
+            <button type="button"
+                onclick="closeInvoiceModal()"
+                class="px-4 py-2 rounded-md border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">
+                Tutup
+            </button>
+            <button type="button"
+                onclick="window.print()"
+                class="px-4 py-2 rounded-md bg-[#0F172A] hover:bg-[#1E293B] text-xs font-semibold text-white">
+                Print Invoice
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openInvoiceModal(data) {
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val || '-';
+        };
+
+        setText('modalInvoice', data.invoice);
+        setText('modalWaktu', data.waktu);
+        setText('modalPelanggan', data.pelanggan);
+        setText('modalMetode', data.metode);
+        setText('modalSpk', data.spk);
+        setText('modalPlat', data.plat);
+        setText('modalMobil', data.mobil);
+        setText('modalMekanik', data.mekanik);
+        setText('modalTotal', data.total);
+        setText('modalStatus', data.status);
+
+        const modal = document.getElementById('wgInvoiceModal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    function closeInvoiceModal() {
+        const modal = document.getElementById('wgInvoiceModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+</script>
 </body>
 </html>
