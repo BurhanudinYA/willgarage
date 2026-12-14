@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\KasirController;
+use App\Http\Controllers\RiwayatServisController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
+
+    Route::get('/kasir', [KasirController::class, 'kasir'])->name('kasir.index');
+    Route::get('/riwayat-servis', [RiwayatServisController::class, 'index'])->name('riwayat-servis.index');
 
     Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
     Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
