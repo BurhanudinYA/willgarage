@@ -73,8 +73,8 @@
 
         [
             'label' => 'Transaksi',
-            'url' => Route::has('transactions.index') ? route('transactions.index') : '#transaksi',
-            'active' => request()->routeIs('transactions.*'),
+            'url' => Route::has('transaksi.index') ? route('transaksi.index') : '#transaksi',
+            'active' => request()->routeIs('.*'),
             'roles' => ['admin', 'service_advisor'],
         ],
     ];

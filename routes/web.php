@@ -31,11 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
+
+    Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/export', [TransaksiController::class, 'export'])->name('transaksi.export');
+    Route::post('/transaksi/{id}/restock', [TransaksiController::class, 'restock'])->name('transaksi.restock');
 });
-
-Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
-
-Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
-Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
-Route::get('/transaksi/export', [TransaksiController::class, 'export'])->name('transaksi.export');
-Route::post('/transaksi/{id}/restock', [TransaksiController::class, 'restock'])->name('transaksi.restock');
