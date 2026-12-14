@@ -2,43 +2,45 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-    return true;
+        return true;
     }
 
     public function rules(): array
     {
-        $userId = $this->user()?->user_id;
+        $userModel = new User();
+        $keyName = $userModel->getKeyName();
+        $userId = Auth::id() ?? User::query()->value($keyName);
 
         return [
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
                 'string',
                 'email',
-                'max:100',
-                Rule::unique('users', 'email')->ignore($userId, 'user_id'),
+                'max:255',
+                Rule::unique('users', 'email', $keyName)->ignore($userId, $keyName),
             ],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'phone' => ['required', 'string', 'max:20'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required' => 'Nama wajib diisi.',
-            'name.max' => 'Nama maksimal 100 karakter.',
+            'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'email.max' => 'Email maksimal 100 karakter.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
-            'phone.max' => 'Nomor telepon maksimal 20 karakter.',
+            'phone.required' => 'No. Telepon wajib diisi.',
         ];
     }
 }
