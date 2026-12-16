@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->string('name', 100);
             $table->string('email', 100)->unique();
             $table->string('password', 255);
-            $table->enum('role', ['service_advisor', 'mechanic', 'customer'])->default('customer');
+            $table->enum('role', ['service_advisor', 'mechanic', 'customer', 'admin'])->default('customer');
             $table->String('phone', 20)->nullable();
             $table->timestamps();
         });
@@ -24,7 +24,7 @@ return new class extends Migration {
 
         Schema::create('sessions', function (Blueprint $table){
             $table->string('id')->primary();
-            $table->foreignId('users_id')->nullable()->index();
+            $table->foreignId('user_id')->nullable()->index();
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
             $table->longText('payload');
