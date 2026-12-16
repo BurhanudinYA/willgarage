@@ -4,7 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Vehicle extends Model {
+class Vehicle extends Model
+{
     protected $primaryKey = 'vehicle_id';
 
     protected $fillable = [
@@ -15,11 +16,17 @@ class Vehicle extends Model {
         'year',
     ];
 
-    public function user() {
+    protected $casts = [
+        'year' => 'integer',
+    ];
+
+    public function user()
+    {
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 
-    public function appointments() {
+    public function appointments()
+    {
         return $this->hasMany(ServiceAppointment::class, 'vehicle_id', 'vehicle_id');
     }
 }
