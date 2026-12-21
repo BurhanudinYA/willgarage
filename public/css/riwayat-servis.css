@@ -1,0 +1,162 @@
+/* Content & Toolbar */
+.wg-riwayat-main {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    min-width: 0;
+    background-color: var(--wg-white, #FFFFFF);
+}
+
+.wg-riwayat-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: var(--wg-orange, #F97316);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+}
+
+.wg-search-input {
+    width: 18rem;
+    max-width: 100%;
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--wg-white, #FFFFFF);
+    border: 1px solid #1f2937;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--wg-ink, #111827);
+}
+
+.wg-search-input::placeholder {
+    color: var(--wg-ink, #111827);
+}
+
+.wg-search-input:focus {
+    outline: none;
+    border-color: var(--wg-orange, #F97316);
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+}
+
+.wg-filter-btn {
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--wg-white, #FFFFFF);
+    border: 1px solid #1f2937;
+    font-size: 0.8125rem;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--wg-ink, #111827);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wg-filter-btn:hover {
+    background-color: #f9fafb;
+}
+
+.wg-filter-popover {
+    position: absolute;
+    top: 3rem;
+    left: 0;
+    z-index: 20;
+    width: 14rem;
+    border-radius: 0.75rem;
+    background-color: var(--wg-white, #FFFFFF);
+    border: 1px solid #d1d5db;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    padding: 0.875rem;
+}
+
+.wg-btn-apply {
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.5rem;
+    background-color: var(--wg-orange, #F97316);
+    border: none;
+    color: var(--wg-white, #FFFFFF);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.wg-btn-apply:hover {
+    background-color: var(--wg-orange-hover, #EA580C);
+}
+
+.wg-btn-add-vehicle {
+    height: 2.75rem;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--wg-slate, #0F172A);
+    border: none;
+    color: var(--wg-white, #FFFFFF);
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.wg-btn-add-vehicle:hover {
+    background-color: var(--wg-slate-hover, #1E293B);
+    color: var(--wg-white, #FFFFFF);
+}
+
+/* Table */
+.wg-table-card {
+    background-color: var(--wg-white, #FFFFFF);
+    border-radius: 1rem;
+    border: 1px solid #4b5563;
+    overflow: hidden;
+}
+
+.wg-riwayat-table {
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    color: var(--wg-ink, #111827);
+}
+
+.wg-riwayat-table thead th {
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid #6b7280;
+    white-space: nowrap;
+}
+
+.wg-riwayat-table tbody td {
+    padding: 0.625rem 1rem;
+    border-color: #9ca3af;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.wg-btn-preview {
+    padding: 0.25rem 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--wg-slate, #0F172A);
+    border: none;
+    color: var(--wg-white, #FFFFFF);
+    font-size: 0.6875rem;
+    font-weight: 500;
+}
+
+.wg-btn-preview:hover {
+    background-color: var(--wg-slate-hover, #1E293B);
+    color: var(--wg-white, #FFFFFF);
+}
+
+@media (max-width: 991.98px) {
+    .wg-riwayat-main {
+        padding: 1.25rem 1rem;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .wg-riwayat-main {
+        background: var(--wg-white, #FFFFFF) !important;
+    }
+}

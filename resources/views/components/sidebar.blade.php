@@ -43,8 +43,8 @@
 
         [
             'label' => 'Riwayat Service',
-            'url' => Route::has('service-histories.index') ? route('service-histories.index') : '#riwayat-service',
-            'active' => request()->routeIs('service-histories.*'),
+            'url' => Route::has('riwayat-servis.index') ? route('riwayat-servis.index') : '#riwayat-service',
+            'active' => request()->routeIs('riwayat-servis.*'),
             'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
         ],
 
