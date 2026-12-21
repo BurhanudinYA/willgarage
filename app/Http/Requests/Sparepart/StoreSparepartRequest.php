@@ -21,7 +21,14 @@ class StoreSparepartRequest extends FormRequest {
 
     public function messages(): array {
         return [
-            
+            'part_code.required' => 'Kode sparepart wajib diisi.',
+            'part_code.unique' => 'Kode sparepart sudah terdaftar.',
+            'part_name.required' => 'Nama sparepart wajib diisi.',
+            'purchase_price.required' => 'Harga beli wajib diisi.',
+            'selling_price.required' => 'Harga jual wajib diisi.',
+            'selling_price.gte' => 'Harga jual tidak boleh lebih kecil dari harga beli.',
+            'stock.required' => 'Stok awal wajib diisi.',
+            'stock.min' => 'Stok awal tidak boleh negatif.',
         ];
     }
 }
