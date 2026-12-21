@@ -2,55 +2,73 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RestockSparepartRequest;
+use App\Http\Requests\StoreSparepartRequest;
+use App\Models\Sparepart;
+use App\Services\SparepartService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Throwable;
 
 class SparepartController extends Controller {
-    public function index(Request $request): View {
-        $activeRole = $request->query('role', 'admin');
+    public function __construct(
+        private readonly SparepartService $sparepartService
+    ) {
+    }
 
-        $spareparts = [
-            (object) [
-                'sparepart_id' => 1,
-                'part_code' => 'OIL-MTL-1L',
-                'part_name' => 'Oli Motul 7100 Syn 1L',
-                'category_label' => 'Oli & Pelumas',
-                'selling_price' => 250000,
-                'stock' => 30,
-                'is_low_stock' => false,
-            ],
-            (object) [
-                'sparepart_id' => 2,
-                'part_code' => 'BBK-YMH-1',
-                'part_name' => 'Kampas Rem Yamaha',
-                'category_label' => 'Brake System',
-                'selling_price' => 45000,
-                'stock' => 5,
-                'is_low_stock' => true,
-            ],
-            (object) [
-                'sparepart_id' => 3,
-                'part_code' => 'SUS-ABF-1',
-                'part_name' => 'Coilover Ohlins',
-                'category_label' => 'Suspension',
-                'selling_price' => 10000000,
-                'stock' => 10,
-                'is_low_stock' => false,
-            ],
-            (object) [
-                'sparepart_id' => 4,
-                'part_code' => 'TYR-PRL-1',
-                'part_name' => 'Pirelli P Zero',
-                'category_label' => 'Ban',
-                'selling_price' => 4000000,
-                'stock' => 46,
-                'is_low_stock' => false,
-            ],
-        ];
+    public function index(Request $request): View {
+        $activeRole = Auth::check()
+            ? Auth::user()->role
+            : $request->query('role', 'admin');
+
+        $spareparts = $this->sparepartService->getAllSpareparts();
 
         return view('spareparts.spareparts', [
             'activeRole' => $activeRole,
             'spareparts' => $spareparts,
         ]);
+    }
+
+    public function store(StoreSparepartRequest $request): RedirectResponse {
+        try {
+            $this->sparepartService->createSparepart($request->validated());
+
+            return redirect()
+                ->route('spareparts.index')
+                ->with('success', 'Item sparepart berhasil ditambahkan.');
+        } catch (Throwable $e) {
+            Log::error('Gagal menambahkan sparepart: ' . $e->getMessage());
+
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Terjadi kesalahan saat menyimpan sparepart: ' . $e->getMessage());
+        }
+    }
+
+    public function restock(RestockSparepartRequest $request, Sparepart $sparepart): RedirectResponse {
+        try {
+            $validated = $request->validated();
+
+            $this->sparepartService->restockSparepart(
+                $sparepart,
+                (int) $validated['quantity'],
+                $validated['description'] ?? null
+            );
+
+            return redirect()
+                ->route('spareparts.index')
+                ->with('success', "Stok {$sparepart->part_name} berhasil ditambahkan (+{$validated['quantity']} unit).");
+        } catch (Throwable $e) {
+            Log::error('Gagal melakukan restock sparepart: ' . $e->getMessage());
+
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Terjadi kesalahan saat melakukan restock: ' . $e->getMessage());
+        }
     }
 }
