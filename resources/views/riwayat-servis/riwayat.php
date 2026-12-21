@@ -146,7 +146,7 @@ $systemMenus = [
         'roles' => ['admin'],
     ],
     [
-        'label' => 'Abous Us',
+        'label' => 'About Us',
         'url' => \Illuminate\Support\Facades\Route::has('about') ? route('about') : '#about-us',
         'active' => $routeIs(['about']),
         'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
@@ -175,261 +175,19 @@ function eAttr($value): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Service - Will Garage</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .wg-sidebar {
-            width: 15rem;
-            flex-shrink: 0;
-            background-color: #0B111E;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            user-select: none;
-            border-right: 1px solid rgba(51, 65, 85, 0.6);
-        }
-
-        .wg-sidebar-top {
-            padding: 1.25rem 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid rgba(71, 85, 105, 0.6);
-            position: relative;
-        }
-
-        .wg-sidebar-logo {
-            height: 3.25rem;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .wg-sidebar-close {
-            position: absolute;
-            right: 0.75rem;
-            top: 0.75rem;
-            color: #cbd5e1;
-            padding: 0.25rem;
-        }
-
-        .wg-sidebar-nav {
-            flex: 1;
-            font-size: 0.875rem;
-        }
-
-        .wg-sidebar-group {
-            padding: 1rem;
-        }
-
-        .wg-sidebar-heading {
-            display: block;
-            margin-bottom: 0.625rem;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            color: #F97316;
-        }
-
-        .wg-sidebar-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            text-align: center;
-        }
-
-        .wg-sidebar-link {
-            display: block;
-            padding: 0.375rem 0.75rem;
-            border-radius: 0.5rem;
-            color: #f1f5f9;
-            transition: color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .wg-sidebar-link:hover {
-            color: #F97316;
-        }
-
-        .wg-sidebar-link.is-active {
-            background-color: #F97316;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .wg-sidebar-divider {
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-sidebar-footer {
-            padding: 0.875rem 1rem;
-            border-top: 1px solid rgba(71, 85, 105, 0.6);
-        }
-
-        .wg-user-profile {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .wg-user-profile-link {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            min-width: 0;
-            text-decoration: none;
-        }
-
-        .wg-user-avatar {
-            width: 2rem;
-            height: 2rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: #ffffff;
-        }
-
-        .wg-user-meta {
-            min-width: 0;
-            line-height: 1.25;
-        }
-
-        .wg-user-name {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wg-user-role {
-            font-size: 0.625rem;
-            font-weight: 500;
-            color: #F97316;
-        }
-
-        .wg-sidebar-logout-icon {
-            color: #F97316;
-            padding: 0.25rem;
-            flex-shrink: 0;
-        }
-
-        .wg-sidebar-logout-icon:hover {
-            color: #FB923C;
-        }
-
-        .wg-sidebar-backdrop {
-            display: none;
-        }
-
-        .wg-topbar {
-            height: 96px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #d1d5db;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .wg-topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .wg-topbar-menu-btn {
-            color: #111827;
-            padding: 0.25rem;
-        }
-
-        .wg-topbar-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #F97316;
-            letter-spacing: -0.025em;
-            text-decoration: none;
-        }
-
-        .wg-topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-        }
-
-        .wg-status-pill {
-            padding: 0.375rem 1rem;
-            border-radius: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #ffffff;
-            background-color: #F97316;
-        }
-
-        .wg-status-pill.is-closed {
-            background-color: #4b5563;
-        }
-
-        .wg-notif-btn {
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-notif-btn:hover {
-            background-color: #EA580C;
-        }
-
-        .wg-signout-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.375rem 1.25rem;
-            border-radius: 0.5rem;
-            background-color: #F97316;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.15s ease;
-        }
-
-        .wg-signout-btn:hover {
-            background-color: #EA580C;
-        }
-
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="<?= eAttr(asset('css/riwayat-servis.css')); ?>">
 </head>
-<body class="bg-[#F3F4F6] text-[#111827] antialiased">
-<div class="min-h-screen flex bg-[#F3F4F6]">
+<body class="wg-riwayat-body">
+<div class="wg-shell">
     <aside id="wgSidebar" class="wg-sidebar no-print" aria-label="Navigasi Utama">
         <div class="wg-sidebar-nav" data-lenis-prevent>
             <div class="wg-sidebar-top">
                 <a href="<?= eAttr($homepageUrl); ?>" class="wg-sidebar-brand">
                     <img src="<?= eAttr(asset('images/logo-wg-light.png')); ?>" alt="WillGarage Logo" class="wg-sidebar-logo">
                 </a>
-                <button type="button" id="wgSidebarClose" class="wg-sidebar-close lg:hidden" aria-label="Tutup Menu">
+                <button type="button" id="wgSidebarClose" class="wg-sidebar-close d-lg-none" aria-label="Tutup Menu">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
                     </svg>
@@ -510,10 +268,10 @@ function eAttr($value): string
     </aside>
     <div id="wgSidebarBackdrop" class="wg-sidebar-backdrop"></div>
 
-    <div class="flex-1 flex flex-col min-w-0">
+    <div class="wg-main-col">
         <header class="wg-topbar no-print">
             <div class="wg-topbar-left">
-                <button type="button" id="wgSidebarToggle" class="wg-topbar-menu-btn lg:hidden" aria-label="Buka Menu">
+                <button type="button" id="wgSidebarToggle" class="wg-topbar-menu-btn d-lg-none" aria-label="Buka Menu">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                         <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
                     </svg>
@@ -524,8 +282,7 @@ function eAttr($value): string
             </div>
 
             <div class="wg-topbar-actions">
-                <span id="wgWorkshopStatus"
-                    class="wg-status-pill <?= $isWorkshopOpen ? 'is-open' : 'is-closed'; ?>">
+                <span id="wgWorkshopStatus" class="wg-status-pill <?= $isWorkshopOpen ? 'is-open' : 'is-closed'; ?>">
                     <?= $isWorkshopOpen ? 'Bengkel Buka 08:00 - 18:00' : 'Bengkel Tutup'; ?>
                 </span>
 
@@ -563,56 +320,42 @@ function eAttr($value): string
             </div>
         </header>
 
-        <main class="flex-1 px-8 py-7 min-w-0 bg-white">
-            <h2 class="text-[26px] font-bold text-[#F97316] tracking-tight mb-6">
-                Riwayat Service
-            </h2>
+        <main class="wg-riwayat-main">
+            <h2 class="wg-riwayat-title">Riwayat Service</h2>
 
-            <!-- Toolbar Cari Plat / SPK, Filter, dan Tambah Kendaraan + -->
-            <div class="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="no-print d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <form id="filterForm"
                       method="GET"
                       action="<?= eAttr($riwayatUrl); ?>"
-                      class="flex flex-wrap items-center gap-3">
+                      class="d-flex flex-wrap align-items-center gap-2">
                     <input type="text"
                            name="search"
                            value="<?= eAttr($filters['search'] ?? ''); ?>"
                            placeholder="Cari Plat / SPK"
-                           class="w-72 h-10 px-5 rounded-full bg-white border border-gray-800 text-center text-[13px] text-[#111827] placeholder:text-[#111827] focus:outline-none focus:border-[#F97316]">
+                           class="wg-search-input">
 
-                    <div class="relative inline-flex items-center">
-                        <button type="button"
-                                id="filterToggleBtn"
-                                class="h-10 px-5 rounded-full bg-white border border-gray-800 text-[13px] italic font-bold text-[#111827] inline-flex items-center gap-2 hover:bg-gray-50 transition">
+                    <div class="position-relative d-inline-flex align-items-center">
+                        <button type="button" id="filterToggleBtn" class="wg-filter-btn">
                             <span>Filter</span>
-                            <svg class="w-4 h-4 text-[#111827]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>
                             </svg>
                         </button>
 
-                        <div id="filterPopover"
-                             class="hidden absolute top-12 left-0 z-20 w-56 rounded-xl bg-white border border-gray-300 shadow-lg p-3.5">
-                            <label for="statusSelect" class="block text-[11px] font-bold text-gray-700 mb-1.5">
+                        <div id="filterPopover" class="wg-filter-popover d-none">
+                            <label for="statusSelect" class="form-label small fw-bold text-secondary mb-1">
                                 Status Pembayaran
                             </label>
-                            <select id="statusSelect"
-                                    name="status"
-                                    class="w-full h-9 px-2.5 rounded-lg border border-gray-300 text-[12px] text-[#111827] mb-3 focus:outline-none focus:border-[#F97316]">
+                            <select id="statusSelect" name="status" class="form-select form-select-sm mb-3">
                                 <?php foreach ($statusOptions as $opt): ?>
                                     <option value="<?= eAttr($opt); ?>" <?= (($filters['status'] ?? 'SEMUA') === $opt) ? 'selected' : ''; ?>>
                                         <?= eAttr($opt); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
-                            <div class="flex items-center justify-between gap-2">
-                                <button type="submit"
-                                        class="px-3.5 py-1.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-[12px] font-semibold transition">
-                                    Terapkan
-                                </button>
-                                <a href="<?= eAttr($riwayatUrl); ?>"
-                                   class="text-[12px] text-gray-600 hover:text-gray-900">
-                                    Reset
-                                </a>
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <button type="submit" class="wg-btn-apply">Terapkan</button>
+                                <a href="<?= eAttr($riwayatUrl); ?>" class="small text-secondary text-decoration-none">Reset</a>
                             </div>
                         </div>
                     </div>
@@ -620,40 +363,39 @@ function eAttr($value): string
 
                 <button type="button"
                         onclick="alert('Arahkan ke halaman / form Tambah Kendaraan')"
-                        class="h-11 px-6 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[14px] font-medium inline-flex items-center gap-4 shadow-xs transition">
+                        class="wg-btn-add-vehicle">
                     <span>Tambah Kendaraan</span>
-                    <span class="text-[20px] leading-none font-normal">+</span>
+                    <span class="fs-5 lh-1 fw-normal">+</span>
                 </button>
             </div>
 
             <?php if (session('success')): ?>
-                <div class="no-print mb-4 p-3.5 rounded-lg bg-green-100 border border-green-400 text-green-800 text-[13px] font-semibold">
+                <div class="no-print alert alert-success fw-semibold small" role="alert">
                     <?= eAttr(session('success')); ?>
                 </div>
             <?php endif; ?>
 
             <?php if (session('error')): ?>
-                <div class="no-print mb-4 p-3.5 rounded-lg bg-red-100 border border-red-400 text-red-800 text-[13px] font-semibold">
+                <div class="no-print alert alert-danger fw-semibold small" role="alert">
                     <?= eAttr(session('error')); ?>
                 </div>
             <?php endif; ?>
 
-            <!-- Tabel Riwayat Service -->
-            <div class="bg-white rounded-2xl border border-gray-600 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+            <div class="wg-table-card">
+                <div class="table-responsive">
+                    <table class="table wg-riwayat-table">
                         <thead>
-                            <tr class="text-[12px] font-medium text-[#111827] border-b border-gray-500">
-                                <th class="py-3 px-4">No. SPK/Tanggal</th>
-                                <th class="py-3 px-4">Plat</th>
-                                <th class="py-3 px-4">Mobil</th>
-                                <th class="py-3 px-4">Mekanik</th>
-                                <th class="py-3 px-4">Total Bayar</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Nota / Struk</th>
+                            <tr>
+                                <th>No. SPK/Tanggal</th>
+                                <th>Plat</th>
+                                <th>Mobil</th>
+                                <th>Mekanik</th>
+                                <th>Total Bayar</th>
+                                <th>Status</th>
+                                <th>Nota / Struk</th>
                             </tr>
                         </thead>
-                        <tbody class="text-[12px] text-[#111827] divide-y divide-gray-400">
+                        <tbody>
                             <?php if ($rows->isNotEmpty()): ?>
                                 <?php foreach ($rows as $row): ?>
                                     <?php
@@ -666,14 +408,14 @@ function eAttr($value): string
                                         $nominal = $row->total_label ?? number_format((float) ($row->total_amount ?? 0), 0, ',', '.');
                                         $status = $row->status ?? 'Lunas (Transfer)';
                                     ?>
-                                    <tr class="hover:bg-gray-50/70 transition">
-                                        <td class="py-2.5 px-4 whitespace-nowrap"><?= eAttr($spkDisplay); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap"><?= eAttr($plat); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap"><?= eAttr($mobil); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap"><?= eAttr($mekanik); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap">Rp <?= eAttr($nominal); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap"><?= eAttr($status); ?></td>
-                                        <td class="py-2.5 px-4 whitespace-nowrap">
+                                    <tr>
+                                        <td><?= eAttr($spkDisplay); ?></td>
+                                        <td><?= eAttr($plat); ?></td>
+                                        <td><?= eAttr($mobil); ?></td>
+                                        <td><?= eAttr($mekanik); ?></td>
+                                        <td>Rp <?= eAttr($nominal); ?></td>
+                                        <td><?= eAttr($status); ?></td>
+                                        <td>
                                             <button type="button"
                                                     onclick='openInvoiceModal(<?= json_encode([
                                                         "spk" => $spkDisplay,
@@ -683,7 +425,7 @@ function eAttr($value): string
                                                         "total" => "Rp " . $nominal,
                                                         "status" => $status,
                                                     ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'
-                                                    class="px-5 py-1 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[11px] font-medium transition">
+                                                    class="wg-btn-preview">
                                                 Preview Invoice
                                             </button>
                                         </td>
@@ -691,7 +433,7 @@ function eAttr($value): string
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="7" class="py-8 px-4 text-center text-gray-500">
+                                    <td colspan="7" class="py-5 text-center text-secondary">
                                         Data riwayat service tidak ditemukan.
                                     </td>
                                 </tr>
@@ -704,72 +446,79 @@ function eAttr($value): string
     </div>
 </div>
 
-<!-- Modal Preview Invoice -->
-<div id="invoiceModal"
-     onclick="if(event.target===this) closeInvoiceModal()"
-     class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
-    <div class="w-full max-w-md rounded-xl bg-white border border-gray-300 shadow-lg p-5">
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-200">
-            <h3 class="text-[16px] font-bold text-[#F97316]">Preview Invoice</h3>
-            <button type="button"
-                    onclick="closeInvoiceModal()"
-                    class="text-gray-500 hover:text-gray-800 text-[18px] leading-none">&times;</button>
-        </div>
-        <div class="space-y-2 text-[13px]">
-            <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-500">No. SPK/Tanggal</span>
-                <strong id="invSpk">-</strong>
+<!-- Modal Preview Invoice (Bootstrap 5) -->
+<div class="modal fade no-print" id="invoiceModal" tabindex="-1" aria-labelledby="invoiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 border">
+            <div class="modal-header">
+                <h3 class="modal-title fs-6 fw-bold" id="invoiceModalLabel" style="color: var(--wg-orange);">Preview Invoice</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
-            <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-500">Plat</span>
-                <strong id="invPlat">-</strong>
+            <div class="modal-body small">
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-secondary">No. SPK/Tanggal</span>
+                    <strong id="invSpk">-</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-secondary">Plat</span>
+                    <strong id="invPlat">-</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-secondary">Mobil</span>
+                    <strong id="invMobil">-</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-secondary">Mekanik</span>
+                    <strong id="invMekanik">-</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-secondary">Total Bayar</span>
+                    <strong id="invTotal">-</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span class="text-secondary">Status</span>
+                    <strong id="invStatus">-</strong>
+                </div>
             </div>
-            <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-500">Mobil</span>
-                <strong id="invMobil">-</strong>
+            <div class="modal-footer">
+                <button type="button" onclick="window.print()" class="wg-btn-apply">Cetak</button>
+                <button type="button" class="wg-btn-preview" data-bs-dismiss="modal">Tutup</button>
             </div>
-            <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-500">Mekanik</span>
-                <strong id="invMekanik">-</strong>
-            </div>
-            <div class="flex justify-between py-1 border-b border-gray-100">
-                <span class="text-gray-500">Total Bayar</span>
-                <strong id="invTotal">-</strong>
-            </div>
-            <div class="flex justify-between py-1">
-                <span class="text-gray-500">Status</span>
-                <strong id="invStatus">-</strong>
-            </div>
-        </div>
-        <div class="mt-4 flex justify-end gap-2">
-            <button type="button"
-                    onclick="window.print()"
-                    class="px-4 py-1.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-[12px] font-semibold transition">
-                Cetak
-            </button>
-            <button type="button"
-                    onclick="closeInvoiceModal()"
-                    class="px-4 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-[12px] font-semibold transition">
-                Tutup
-            </button>
         </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const filterToggleBtn = document.getElementById('filterToggleBtn');
     const filterPopover = document.getElementById('filterPopover');
+    const sidebarEl = document.getElementById('wgSidebar');
+    const backdropEl = document.getElementById('wgSidebarBackdrop');
+    const toggleSidebarBtn = document.getElementById('wgSidebarToggle');
+    const closeSidebarBtn = document.getElementById('wgSidebarClose');
 
-    filterToggleBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        filterPopover.classList.toggle('hidden');
-    });
+    if (filterToggleBtn && filterPopover) {
+        filterToggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            filterPopover.classList.toggle('d-none');
+        });
 
-    document.addEventListener('click', function (e) {
-        if (!filterPopover.contains(e.target) && e.target !== filterToggleBtn) {
-            filterPopover.classList.add('hidden');
-        }
-    });
+        document.addEventListener('click', function (e) {
+            if (!filterPopover.contains(e.target) && e.target !== filterToggleBtn) {
+                filterPopover.classList.add('d-none');
+            }
+        });
+    }
+
+    function setSidebarState(open) {
+        if (!sidebarEl || !backdropEl) return;
+        sidebarEl.classList.toggle('is-open', open);
+        backdropEl.classList.toggle('is-open', open);
+    }
+
+    toggleSidebarBtn?.addEventListener('click', () => setSidebarState(true));
+    closeSidebarBtn?.addEventListener('click', () => setSidebarState(false));
+    backdropEl?.addEventListener('click', () => setSidebarState(false));
 
     function openInvoiceModal(data) {
         document.getElementById('invSpk').textContent = data.spk || '-';
@@ -779,15 +528,9 @@ function eAttr($value): string
         document.getElementById('invTotal').textContent = data.total || '-';
         document.getElementById('invStatus').textContent = data.status || '-';
 
-        const modal = document.getElementById('invoiceModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    }
-
-    function closeInvoiceModal() {
-        const modal = document.getElementById('invoiceModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const modalEl = document.getElementById('invoiceModal');
+        const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        modal.show();
     }
 </script>
 </body>
