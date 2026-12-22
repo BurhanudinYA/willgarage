@@ -7,9 +7,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Route dummy sementara biar topbar & sidebar nggak error
-Route::get('/homepage', function () {
-    return redirect()->route('spareparts.index');
+Route::get('/homepage', function() {
+    return redirect()->('spareparts.index');
 })->name('homepage.index');
 
-Route::get('/spareparts', [SparepartController::class, 'index'])->name('spareparts.index');
+Route::prefix('spareparts')->name('spareparts.')->group(function() {
+    Route::get('/', [SparepartController::class, 'index'])->name('index');
+    Route::post('/', [SparepartController::class, 'store'])->name('store');
+    Route::post('/{sparepart}/restock', [SparepartController::class, 'restock'])->name('restock');
+});
