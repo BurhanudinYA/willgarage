@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\RestockSparepartRequest;
-use App\Http\Requests\StoreSparepartRequest;
+use App\Http\Requests\Sparepart\RestockSparepartRequest;
+use App\Http\Requests\Sparepart\StoreSparepartRequest;
 use App\Models\Sparepart;
 use App\Services\SparepartService;
 use Illuminate\Http\RedirectResponse;

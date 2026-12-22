@@ -8,7 +8,7 @@ Route::get('/', function () {
 });
 
 Route::get('/homepage', function() {
-    return redirect()->('spareparts.index');
+    return redirect()->route('spareparts.index');
 })->name('homepage.index');
 
 Route::prefix('spareparts')->name('spareparts.')->group(function() {

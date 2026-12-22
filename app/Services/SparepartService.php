@@ -46,11 +46,11 @@ class SparepartService {
 
     public function restockSparepart(Sparepart $sparepart, int $quantity, ?string $description = null): Sparepart {
         return DB::transaction(function () use ($sparepart, $quantity, $description) {
-            $useId = $this->resolveUserId();
+            $userId = $this->resolveUserId();
 
             $sparepart->increment('stock', $quantity);
 
-            StockLog::created([
+            StockLog::create([
                 'sparepart_id' => $sparepart->sparepart_id,
                 'user_id' => $userId,
                 'type' => StockLog::TYPE_IN,
