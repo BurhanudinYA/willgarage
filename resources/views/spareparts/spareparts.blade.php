@@ -11,10 +11,30 @@
         $canManageStock = in_array($activeRole, ['admin', 'service_advisor'], true);
     @endphp
 
-    <div id="uiPreviewToast" class="alert alert-info alert-dismissible fade show d-none mb-3" role="alert">
-        <span id="uiPreviewToastText">Simulasi UI berhasil.</span>
-        <button type="button" class="btn-close" aria-label="Tutup" onclick="this.parentElement.classList.add('d-none')"></button>
-    </div>
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    @endif
 
     <div class="wg-sp-header">
         <h1 class="wg-sp-title">Katalog &amp; Stok Sparepart</h1>
@@ -48,7 +68,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($spareparts as $item)
+                    @forelse ($spareparts as $item)
                         <tr>
                             <td>{{ $item->part_code }}</td>
                             <td>{{ $item->part_name }}</td>
@@ -75,6 +95,7 @@
                                             class="wg-sp-restock-btn js-restock-btn"
                                             data-bs-toggle="modal"
                                             data-bs-target="#restockSparepartModal"
+                                            data-url="{{ route('spareparts.restock', $item->sparepart_id) }}"
                                             data-code="{{ $item->part_code }}"
                                             data-name="{{ $item->part_name }}"
                                             data-stock="{{ $item->stock }}">
@@ -86,14 +107,20 @@
                                 </td>
                             @endif
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="{{ $canManageStock ? 6 : 5 }}" class="text-center text-muted py-4">
+                                Belum ada data sparepart.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
     </div>
 
     @if ($canManageStock)
-        {{-- Modal Tambah Item Sparepart (Preview UI) --}}
+        {{-- Modal Tambah Item Sparepart --}}
         <div class="modal fade wg-sp-modal" id="addSparepartModal" tabindex="-1" aria-labelledby="addSparepartModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -101,29 +128,30 @@
                         <h5 class="modal-title" id="addSparepartModalLabel">Tambah Item Sparepart</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
-                    <form id="addSparepartPreviewForm">
+                    <form method="POST" action="{{ route('spareparts.store') }}">
+                        @csrf
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label for="part_code" class="form-label fw-semibold">Kode Sparepart</label>
-                                <input type="text" class="form-control" id="part_code" placeholder="Contoh: OIL-MTL-1L" required>
+                                <input type="text" class="form-control" id="part_code" name="part_code" value="{{ old('part_code') }}" placeholder="Contoh: OIL-MTL-1L" required>
                             </div>
                             <div class="mb-3">
                                 <label for="part_name" class="form-label fw-semibold">Nama Sparepart</label>
-                                <input type="text" class="form-control" id="part_name" placeholder="Contoh: Oli Motul 7100 Syn 1L" required>
+                                <input type="text" class="form-control" id="part_name" name="part_name" value="{{ old('part_name') }}" placeholder="Contoh: Oli Motul 7100 Syn 1L" required>
                             </div>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
                                     <label for="purchase_price" class="form-label fw-semibold">Harga Beli (Rp)</label>
-                                    <input type="number" class="form-control" id="purchase_price" placeholder="200000" required>
+                                    <input type="number" class="form-control" id="purchase_price" name="purchase_price" value="{{ old('purchase_price') }}" min="0" placeholder="200000" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="selling_price" class="form-label fw-semibold">Harga Jual (Rp)</label>
-                                    <input type="number" class="form-control" id="selling_price" placeholder="250000" required>
+                                    <input type="number" class="form-control" id="selling_price" name="selling_price" value="{{ old('selling_price') }}" min="0" placeholder="250000" required>
                                 </div>
                             </div>
                             <div class="mb-1">
                                 <label for="stock" class="form-label fw-semibold">Stok Awal</label>
-                                <input type="number" class="form-control" id="stock" value="0" min="0" required>
+                                <input type="number" class="form-control" id="stock" name="stock" value="{{ old('stock', 0) }}" min="0" required>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -135,7 +163,7 @@
             </div>
         </div>
 
-        {{-- Modal Restock Sparepart (Preview UI) --}}
+        {{-- Modal Restock Sparepart --}}
         <div class="modal fade wg-sp-modal" id="restockSparepartModal" tabindex="-1" aria-labelledby="restockSparepartModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -143,7 +171,8 @@
                         <h5 class="modal-title" id="restockSparepartModalLabel">Restock Sparepart</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
-                    <form id="restockPreviewForm">
+                    <form id="restockForm" method="POST" action="">
+                        @csrf
                         <div class="modal-body">
                             <div class="p-3 rounded-3 bg-light mb-3">
                                 <div class="small text-muted" id="restockPartCode">-</div>
@@ -152,11 +181,11 @@
                             </div>
                             <div class="mb-3">
                                 <label for="restock_quantity" class="form-label fw-semibold">Jumlah Tambah Stok</label>
-                                <input type="number" class="form-control" id="restock_quantity" min="1" placeholder="Masukkan jumlah stok masuk" required>
+                                <input type="number" class="form-control" id="restock_quantity" name="quantity" min="1" placeholder="Masukkan jumlah stok masuk" required>
                             </div>
                             <div class="mb-1">
                                 <label for="restock_description" class="form-label fw-semibold">Keterangan (Opsional)</label>
-                                <input type="text" class="form-control" id="restock_description" placeholder="Contoh: Restock dari supplier utama">
+                                <input type="text" class="form-control" id="restock_description" name="description" placeholder="Contoh: Restock dari supplier utama">
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -173,44 +202,18 @@
 @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const toast = document.getElementById('uiPreviewToast');
-            const toastText = document.getElementById('uiPreviewToastText');
-
-            function showPreviewToast(message) {
-                if (!toast || !toastText) return;
-                toastText.textContent = message;
-                toast.classList.remove('d-none');
-            }
+            const restockForm = document.getElementById('restockForm');
 
             document.querySelectorAll('.js-restock-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
+                    if (restockForm) {
+                        restockForm.action = this.dataset.url || '';
+                    }
                     document.getElementById('restockPartCode').textContent = this.dataset.code || '-';
                     document.getElementById('restockPartName').textContent = this.dataset.name || '-';
                     document.getElementById('restockCurrentStock').textContent = this.dataset.stock || '0';
                 });
             });
-
-            const addForm = document.getElementById('addSparepartPreviewForm');
-            if (addForm) {
-                addForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const modalEl = document.getElementById('addSparepartModal');
-                    bootstrap.Modal.getInstance(modalEl)?.hide();
-                    showPreviewToast('Preview UI: Form Tambah Sparepart berhasil disimulasikan.');
-                    addForm.reset();
-                });
-            }
-
-            const restockForm = document.getElementById('restockPreviewForm');
-            if (restockForm) {
-                restockForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const modalEl = document.getElementById('restockSparepartModal');
-                    bootstrap.Modal.getInstance(modalEl)?.hide();
-                    showPreviewToast('Preview UI: Form Restock Sparepart berhasil disimulasikan.');
-                    restockForm.reset();
-                });
-            }
         });
     </script>
 @endpush
