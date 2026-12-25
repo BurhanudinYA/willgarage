@@ -85,7 +85,7 @@ class SparepartService {
         }
 
         DB::transaction(function () use ($sparepart) {
-            $sparepart->delet();
+            $sparepart->delete();
         });
     }
 }
