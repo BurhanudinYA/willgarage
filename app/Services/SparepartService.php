@@ -76,4 +76,16 @@ class SparepartService {
 
         return (int) $fallbackUser;
     }
+
+    public function deleteSparepart(Sparepart $sparepart): void {
+        if ($sparepart->serviceDetails()->exists()) {
+            throw new RuntimeException(
+                "Sparepart {$sparepart->part_name} tidak dapat dihapus karena sudah tercatat dalam riwayat servis."
+            );
+        }
+
+        DB::transaction(function () use ($sparepart) {
+            $sparepart->delet();
+        });
+    }
 }
