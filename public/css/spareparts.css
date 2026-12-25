@@ -110,6 +110,24 @@
     color: var(--wg-white);
 }
 
+.wg-sp-delete-btn {
+    background-color: transparent;
+    color: var(--wg-orange);
+    border: 1.5px solid var(--wg-orange);
+    border-radius: 8px;
+    padding: 0.32rem 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wg-sp-delete-btn:hover {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+}
+
 .wg-sp-modal .modal-content {
     border-radius: 16px;
     border: none;
