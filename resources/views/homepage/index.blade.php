@@ -66,15 +66,8 @@
             <h2 class="wg-panel-title">{{ $dashboard['middle_title'] }}</h2>
 
             @if ($dashboard['middle_type'] === 'revenue_chart')
-                <div class="wg-chart-bars">
-                    @foreach ($dashboard['chart_bars'] as $bar)
-                        <div class="wg-chart-col" title="{{ $bar['day'] }}: {{ $bar['amount'] }}">
-                            <div class="wg-chart-track">
-                                <div class="wg-chart-fill" style="height: {{ $bar['percentage'] }}%;"></div>
-                            </div>
-                            <span class="wg-chart-day">{{ $bar['day'] }}</span>
-                        </div>
-                    @endforeach
+                <div class="wg-line-chart-container">
+                    <canvas id="wgRevenueChart" data-chart-bars='@json($dashboard['chart_bars'])'></canvas>
                 </div>
             @else
                 <div class="wg-role-summary-list">
@@ -132,3 +125,10 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    @if ($dashboard['middle_type'] === 'revenue_chart')
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <script src="{{ asset('js/homepage.js') }}"></script>
+    @endif
+@endpush
