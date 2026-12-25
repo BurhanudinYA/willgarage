@@ -7,6 +7,7 @@ use App\Http\Controllers\RiwayatServisController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SparepartController;
 
 Route::get('/', function () {
     return Auth::check()
@@ -42,4 +43,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
     Route::get('/transaksi/export', [TransaksiController::class, 'export'])->name('transaksi.export');
     Route::post('/transaksi/{id}/restock', [TransaksiController::class, 'restock'])->name('transaksi.restock');
+
+    Route::prefix('spareparts')->name('spareparts.')->group(function () {
+        Route::get('/', [SparepartController::class, 'index'])->name('index');
+        Route::post('/', [SparepartController::class, 'store'])->name('store');
+        Route::post('/{sparepart}/restock', [SparepartController::class, 'restock'])->name('restock');
+        Route::delete('/{sparepart}', [SparepartController::class, 'destroy'])->name('destroy');
+    });
 });
