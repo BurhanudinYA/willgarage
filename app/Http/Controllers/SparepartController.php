@@ -71,4 +71,22 @@ class SparepartController extends Controller {
                 ->with('error', 'Terjadi kesalahan saat melakukan restock: ' . $e->getMessage());
         }
     }
+
+    public function destroy(Sparepart $sparepart): RedirectResponse
+    {
+        try {
+            $partName = $sparepart->part_name;
+            $this->sparepartService->deleteSparepart($sparepart);
+
+            return redirect()
+                ->route('spareparts.index')
+                ->with('success', "Sparepart {$partName} berhasil dihapus.");
+        } catch (Throwable $e) {
+            Log::error('Gagal menghapus sparepart: ' . $e->getMessage());
+
+            return redirect()
+                ->back()
+                ->with('error', $e->getMessage());
+        }
+    }
 }
