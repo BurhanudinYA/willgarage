@@ -2,14 +2,18 @@
 
 @section('title', 'Edit Profil - WillGarage')
 
+@push('styles')
+    <link href="{{ asset('css/profile.css') }}" rel="stylesheet">
+@endpush
+
 @section('content')
 <div class="container-fluid py-3 px-3 px-lg-4">
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden w-100">
-        <div class="px-4 py-3 d-flex align-items-center justify-content-between" style="background-color: #0f1f38;">
+        <div class="px-4 py-3 d-flex align-items-center justify-content-between wg-profile-header">
             <div class="d-flex align-items-center gap-3">
-                <img src="{{ asset('images/logo-wg-light.png') }}" alt="WillGarage" style="height: 36px; width: auto;">
+                <img src="{{ asset('images/logo-wg-light.png') }}" alt="WillGarage" class="wg-profile-logo">
                 <div>
-                    <div class="small fw-semibold text-uppercase" style="color: #fb923c; letter-spacing: 0.05em;">WillGarage</div>
+                    <div class="small fw-semibold text-uppercase wg-profile-kicker">WillGarage</div>
                     <h1 class="h5 mb-0 fw-bold text-white">Edit Profil</h1>
                 </div>
             </div>
@@ -19,12 +23,12 @@
             </a>
         </div>
 
-        <form action="{{ route('profile.update') }}" method="POST" class="card-body p-4">
+        <form action="{{ route('profile.update') }}" method="POST" class="card-body p-4" data-profile-form>
             @csrf
             @method('PUT')
 
             <div class="mb-3">
-                <label for="name" class="form-label fw-semibold small" style="color: #0f1f38;">Nama Lengkap</label>
+                <label for="name" class="form-label fw-semibold small wg-profile-navy">Nama Lengkap</label>
                 <input type="text"
                        id="name"
                        name="name"
@@ -38,7 +42,7 @@
             </div>
 
             <div class="mb-3">
-                <label for="email" class="form-label fw-semibold small" style="color: #0f1f38;">Email</label>
+                <label for="email" class="form-label fw-semibold small wg-profile-navy">Email</label>
                 <input type="email"
                        id="email"
                        name="email"
@@ -52,7 +56,7 @@
             </div>
 
             <div class="mb-4">
-                <label for="phone" class="form-label fw-semibold small" style="color: #0f1f38;">No. Telepon</label>
+                <label for="phone" class="form-label fw-semibold small wg-profile-navy">No. Telepon</label>
                 <input type="text"
                        id="phone"
                        name="phone"
@@ -68,9 +72,7 @@
                 <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary">
                     Batal
                 </a>
-                <button type="submit"
-                        class="btn fw-semibold text-white px-4"
-                        style="background-color: #f97316; border-color: #f97316;">
+                <button type="submit" class="btn fw-semibold px-4 wg-profile-btn-primary">
                     Simpan Perubahan
                 </button>
             </div>
@@ -78,3 +80,7 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/profile.js') }}"></script>
+@endpush
