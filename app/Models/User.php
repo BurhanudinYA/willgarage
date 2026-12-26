@@ -45,11 +45,13 @@ class User extends Authenticatable
         return $this->hasMany(Vehicle::class, 'user_id', 'user_id');
     }
 
-    public function advisorAppointments() {
+    public function advisorAppointments()
+    {
         return $this->hasMany(ServiceAppointment::class, 'service_advisor_id', 'user_id');
     }
 
-    public function mechanicAppointments() {
+    public function mechanicAppointments()
+    {
         return $this->hasMany(ServiceAppointment::class, 'mechanic_id', 'user_id');
     }
 
