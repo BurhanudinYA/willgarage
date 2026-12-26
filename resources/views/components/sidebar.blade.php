@@ -161,7 +161,7 @@
 
         <div class="wg-sidebar-footer">
         <div class="wg-user-profile">
-            <a href="{{ Route::has('profile.index') ? route('profile.index') : (Route::has('profile.edit') ? route('profile.edit') : '#profile') }}" class="wg-user-profile-link d-flex align-items-center gap-2 text-decoration-none overflow-hidden" title="Lihat Profil">
+            <a href="{{ Route::has('profile.show') ? route('profile.show') : (Route::has('profile.edit') ? route('profile.edit') : '#profile') }}" class="wg-user-profile-link d-flex align-items-center gap-2 text-decoration-none overflow-hidden" title="Lihat Profil">
                 <div class="wg-user-avatar" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
