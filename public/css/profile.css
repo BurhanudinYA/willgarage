@@ -1,0 +1,64 @@
+/* WillGarage - Profile Module Styles */
+
+.wg-profile-header {
+    background-color: #0f1f38;
+}
+
+.wg-profile-logo {
+    height: 36px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.wg-profile-kicker {
+    color: #fb923c;
+    letter-spacing: 0.05em;
+}
+
+.wg-profile-btn-primary {
+    background-color: #f97316;
+    border-color: #f97316;
+    color: #ffffff;
+}
+
+.wg-profile-btn-primary:hover,
+.wg-profile-btn-primary:focus {
+    background-color: #ea580c;
+    border-color: #ea580c;
+    color: #ffffff;
+}
+
+.wg-profile-avatar {
+    width: 64px;
+    height: 64px;
+    background-color: #0f1f38;
+    color: #fb923c;
+}
+
+.wg-profile-navy {
+    color: #0f1f38;
+}
+
+.wg-profile-role-badge {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.wg-profile-role-text {
+    color: #ea580c;
+}
+.wg-app-content a.btn.wg-profile-btn-primary,
+.wg-app-content a.btn.wg-profile-btn-primary:hover,
+.wg-app-content a.btn.wg-profile-btn-primary:focus,
+.wg-app-content a.btn.wg-profile-btn-primary:active,
+.wg-app-content button.btn.wg-profile-btn-primary,
+.wg-app-content button.btn.wg-profile-btn-primary:hover,
+.wg-app-content button.btn.wg-profile-btn-primary:focus,
+.wg-app-content button.btn.wg-profile-btn-primary:active {
+    background-color: #f97316 !important;
+    border-color: #f97316 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
