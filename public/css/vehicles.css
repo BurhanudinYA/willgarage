@@ -1,0 +1,405 @@
+.wg-vehicles-page {
+    width: 100%;
+}
+
+.wg-page-heading {
+    color: var(--wg-orange);
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin: 0 0 1.05rem;
+}
+
+.wg-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1.15rem;
+    flex-wrap: wrap;
+}
+
+.wg-search-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wg-search-input {
+    width: 390px;
+    max-width: 100%;
+    height: 38px;
+    padding: 0 0.95rem;
+    border: 1px solid var(--wg-navy);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wg-search-input::placeholder {
+    color: #9ca3af;
+}
+
+.wg-search-input:focus {
+    outline: none;
+    border-color: var(--wg-orange);
+    box-shadow: 0 0 0 3px var(--wg-orange-soft);
+}
+
+.wg-filter-btn {
+    height: 38px;
+    padding: 0 0.95rem;
+    border: 1px solid var(--wg-navy);
+    border-radius: 9px;
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-style: italic;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wg-filter-btn:hover,
+.wg-filter-btn:focus {
+    outline: none;
+    border-color: var(--wg-orange);
+    color: var(--wg-orange);
+}
+
+.wg-btn-add {
+    height: 40px;
+    background-color: var(--wg-navy);
+    color: var(--wg-white);
+    text-decoration: none;
+    padding: 0 1.35rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.wg-btn-add:hover {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+}
+
+.wg-alert {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.wg-alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.wg-alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.wg-table-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.wg-workshop-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.wg-workshop-table th {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--wg-charcoal);
+    padding: 0.78rem 0.65rem;
+    border-bottom: 1px solid #cbd5e1;
+    text-align: center;
+    background-color: var(--wg-white);
+    white-space: nowrap;
+}
+
+.wg-workshop-table td {
+    font-size: 0.88rem;
+    color: var(--wg-charcoal);
+    padding: 0.62rem 0.65rem;
+    border-bottom: 1px solid #d1d5db;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.wg-workshop-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.wg-action-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.wg-action-group form {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.wg-btn-edit,
+.wg-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    line-height: 1;
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    text-decoration: none;
+    padding: 0 0.95rem;
+    border-radius: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.wg-btn-delete {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.wg-btn-edit:hover,
+.wg-btn-delete:hover {
+    background-color: var(--wg-orange-hover);
+    color: var(--wg-white);
+}
+
+.wg-empty-row {
+    padding: 2rem 1rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+.wg-pagination-wrap {
+    margin-top: 1rem;
+}
+.wg-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1.15rem;
+    flex-wrap: wrap;
+}
+
+.wg-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wg-btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--wg-navy);
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.wg-btn-secondary:hover {
+    background-color: #cbd5e1;
+    color: var(--wg-navy);
+}
+
+.wg-form-card {
+    max-width: 680px;
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 18px;
+    padding: 1.5rem;
+}
+
+.wg-form-group {
+    margin-bottom: 1rem;
+}
+
+.wg-form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+}
+
+.wg-form-group input[type="text"],
+.wg-form-group input[type="number"],
+.wg-form-group select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    background-color: var(--wg-white);
+    color: var(--wg-charcoal);
+}
+
+.wg-form-group input:focus,
+.wg-form-group select:focus {
+    outline: none;
+    border-color: var(--wg-orange);
+    box-shadow: 0 0 0 3px var(--wg-orange-soft);
+}
+
+.wg-btn-submit {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    border: none;
+    padding: 0.65rem 1.35rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.wg-btn-submit:hover {
+    background-color: var(--wg-orange-hover);
+}
+.wg-btn-edit-link {
+    background-color: var(--wg-orange);
+    color: var(--wg-white);
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.wg-btn-edit-link:hover {
+    background-color: var(--wg-orange-hover);
+    color: var(--wg-white);
+}
+
+.wg-detail-card {
+    max-width: 680px;
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.wg-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.wg-detail-table th,
+.wg-detail-table td {
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    font-size: 0.92rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.wg-detail-table th {
+    width: 200px;
+    font-weight: 600;
+    color: #475569;
+    background-color: #f8fafc;
+}
+
+.wg-detail-table td {
+    color: var(--wg-charcoal);
+    font-weight: 500;
+}
+
+.wg-detail-table tr:last-child th,
+.wg-detail-table tr:last-child td {
+    border-bottom: none;
+}
+.wg-edit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.wg-edit-grid .wg-form-card {
+    max-width: none;
+}
+
+.wg-side-card {
+    background-color: var(--wg-white);
+    border: 1px solid var(--wg-navy);
+    border-radius: 18px;
+    padding: 1.35rem 1.5rem;
+}
+
+.wg-side-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--wg-navy);
+    margin: 0 0 0.9rem;
+}
+
+.wg-meta-list {
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.wg-meta-list dt {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.wg-meta-list dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--wg-charcoal);
+}
+
+.wg-side-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+@media (max-width: 991.98px) {
+    .wg-edit-grid {
+        grid-template-columns: 1fr;
+    }
+}
