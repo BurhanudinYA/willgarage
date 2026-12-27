@@ -78,6 +78,41 @@
 @endpush
 
 @section('content')
+    @php
+        $teamDevelopers = !empty($developers) ? $developers : [
+            [
+                'name' => 'Burhanudin Yusuf Athallah',
+                'nim' => '2450081014',
+                'role' => 'Autentikasi, Homepage, Sparepart',
+                'github' => 'https://github.com/BurhanudinYA',
+            ],
+            [
+                'name' => 'Muhamad Wildan',
+                'nim' => '2450081018',
+                'role' => 'Kasir, Transaksi, Riwayat Service',
+                'github' => 'https://github.com/wldn-x',
+            ],
+            [
+                'name' => 'Rena Noviana',
+                'nim' => '2450081011',
+                'role' => 'Profile, Data Kendaraan, Database',
+                'github' => 'https://github.com/renan24-gif',
+            ],
+            [
+                'name' => 'Novelia Zahra Nudhar Hasan',
+                'nim' => '2450081019',
+                'role' => 'About Us, Layanan Service',
+                'github' => 'https://github.com/noveliaznhasan24-dev',
+            ],
+            [
+                'name' => 'Fitian Abdurahman Assilmi',
+                'nim' => '2450081034',
+                'role' => 'User & Staff, Jadwal Service',
+                'github' => 'https://github.com/Fitianaja',
+            ],
+        ];
+    @endphp
+
     <h1 class="wg-page-heading">About Us</h1>
 
     <section class="wg-hero-box">
@@ -88,7 +123,7 @@
 
     <section>
         <div class="row g-4">
-            @foreach ($developers ?? [] as $dev)
+            @foreach ($teamDevelopers as $dev)
                 <div class="col-md-6 col-lg-4">
                     <div class="wg-dev-card">
                         <div class="wg-dev-icon">
@@ -97,7 +132,7 @@
                         <div class="wg-dev-name">{{ $dev['name'] }}</div>
                         <div class="wg-dev-meta">NIM. {{ $dev['nim'] }} - {{ $dev['role'] }}</div>
                         @if (!empty($dev['github']))
-                            <a href="{{ $dev['github'] }}" target="_blank" rel="noopener" class="wg-dev-link">
+                            <a href="{{ $dev['github'] }}" target="_blank" rel="noopener noreferrer" class="wg-dev-link">
                                 {{ $dev['github'] }}
                             </a>
                         @endif
