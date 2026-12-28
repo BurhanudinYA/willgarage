@@ -1,23 +1,19 @@
 <?php
 
-<<<<<<< HEAD
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\KasirController;
-use App\Http\Controllers\RiwayatServisController;
-use App\Http\Controllers\TransaksiController;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\VehicleController;
-=======
+use App\Http\Controllers\RiwayatServisController;
 use App\Http\Controllers\ServiceAppointmentController;
-use App\Http\Controllers\UserController;
->>>>>>> fitur/user-staff-jadwal-service
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SparepartController;
+use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\VehicleController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-<<<<<<< HEAD
     return Auth::check()
         ? redirect()->route('homepage')
         : redirect()->route('login');
@@ -64,21 +60,18 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::resource('vehicles', VehicleController::class);
-=======
-    return redirect()->route('users.index');
-})->name('homepage.index');
 
-Route::middleware(['role:admin'])->group(function () {
-    Route::resource('users', UserController::class)->except(['create', 'show', 'edit']);
->>>>>>> fitur/user-staff-jadwal-service
-});
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('users', UserController::class)->except(['create', 'show', 'edit']);
+    });
 
-Route::prefix('appointments')->name('appointments.')->middleware(['role:admin,service_advisor,mechanic,customer'])->group(function () {
-    Route::get('/', [ServiceAppointmentController::class, 'index'])->name('index');
-    Route::post('/', [ServiceAppointmentController::class, 'store'])
-        ->middleware('role:admin,service_advisor,customer')
-        ->name('store');
-    Route::patch('/{appointment}/status', [ServiceAppointmentController::class, 'updateStatus'])
-        ->middleware('role:admin,service_advisor,mechanic')
-        ->name('update-status');
+    Route::prefix('appointments')->name('appointments.')->middleware('role:admin,service_advisor,mechanic,customer')->group(function () {
+        Route::get('/', [ServiceAppointmentController::class, 'index'])->name('index');
+        Route::post('/', [ServiceAppointmentController::class, 'store'])
+            ->middleware('role:admin,service_advisor,customer')
+            ->name('store');
+        Route::patch('/{appointment}/status', [ServiceAppointmentController::class, 'updateStatus'])
+            ->middleware('role:admin,service_advisor,mechanic')
+            ->name('update-status');
+    });
 });
