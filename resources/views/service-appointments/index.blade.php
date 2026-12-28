@@ -117,7 +117,7 @@
                 <div class="complaint-text">{{ $item->serviceDetails->first()?->service?->name ?? 'Servis Umum' }}</div>
                 <div class="meta-text">Pemilik : {{ $item->vehicle->user->name ?? '-' }}</div>
                 <div class="meta-text">Mekanik : {{ $item->mechanic->name ?? '-' }}</div>
-                <a href="{{ Route::has('cashier.index') ? route('cashier.index', ['appointment_id' => $item->appointment_id]) : '#' }}" class="btn-navy-full">
+                <a href="{{ Route::has('kasir.index') ? route('kasir.index', ['appointment_id' => $item->appointment_id]) : '#' }}" class="btn-navy-full">
                     Pembayaran
                 </a>
             </div>

@@ -22,9 +22,9 @@ class ServiceAppointmentService
         $appointments = $query->get();
 
         return [
-            'menunggu'   => $appointments->where('status', 'Menunggu Antrean'),
-            'dikerjakan' => $appointments->where('status', 'Sedang Dikerjakan'),
-            'selesai'    => $appointments->where('status', 'Selesai'),
+            'menunggu'   => $appointments->where('status', ServiceAppointment::STATUS_MENUNGGU),
+            'dikerjakan' => $appointments->where('status', ServiceAppointment::STATUS_DIKERJAKAN),
+            'selesai'    => $appointments->where('status', ServiceAppointment::STATUS_SELESAI),
         ];
     }
 
@@ -35,7 +35,7 @@ class ServiceAppointmentService
                 'vehicle_id'   => $data['vehicle_id'],
                 'mechanic_id'  => $data['mechanic_id'] ?? null,
                 'booking_date' => $data['booking_date'],
-                'status'       => 'Menunggu Antrean',
+                'status'       => ServiceAppointment::STATUS_MENUNGGU,
             ]);
 
             if (!empty($data['service_id'])) {
