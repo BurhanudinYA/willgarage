@@ -1,0 +1,51 @@
+:root {
+    --wg-orange: #f97316;
+    --wg-orange-dark: #ea580c;
+    --wg-bg: #f8fafc;
+    --wg-card-bg: #ffffff;
+    --wg-border: #e2e8f0;
+    --wg-text: #1e293b;
+}
+
+body {
+    background-color: var(--wg-bg);
+    color: var(--wg-text);
+}
+
+.text-wg-orange {
+    color: var(--wg-orange) !important;
+}
+
+.wg-card {
+    background-color: var(--wg-card-bg);
+    border: 1px solid var(--wg-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.wg-about-hero-logo {
+    max-height: 72px;
+    width: auto;
+}
+
+.wg-about-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #fff7ed;
+    color: var(--wg-orange-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.wg-about-github {
+    color: var(--wg-orange-dark);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.wg-about-github:hover {
+    text-decoration: underline;
+}

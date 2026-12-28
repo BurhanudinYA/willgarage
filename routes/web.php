@@ -11,6 +11,8 @@ use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -39,7 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/homepage', [HomepageController::class, 'index'])->name('homepage');
 
     Route::get('/kasir', [KasirController::class, 'kasir'])->name('kasir.index');
-    // Route::post('/kasir', [KasirController::class, 'store'])->name('kasir.store');
+    Route::post('/kasir', [KasirController::class, 'store'])->name('kasir.store');
 
     Route::get('/riwayat-servis', [RiwayatServisController::class, 'index'])->name('riwayat-servis.index');
 
@@ -75,3 +77,7 @@ Route::middleware('auth')->group(function () {
             ->name('update-status');
     });
 });
+
+Route::get('/about-us', [AboutUsController::class, 'index'])->name('about-us.index');
+
+Route::resource('services', ServiceController::class)->except(['create', 'show', 'edit']);
