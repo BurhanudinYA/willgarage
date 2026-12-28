@@ -89,8 +89,8 @@
 
         [
             'label' => 'About Us',
-            'url' => Route::has('about') ? route('about') : '#about-us',
-            'active' => request()->routeIs('about'),
+            'url' => Route::has('about-us.index') ? route('about-us.index') : '#about-us',
+            'active' => request()->routeIs('about-us.*'),
             'roles' => ['admin', 'service_advisor', 'mechanic', 'customer'],
         ],
     ];

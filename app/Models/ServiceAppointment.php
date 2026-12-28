@@ -50,4 +50,9 @@ class ServiceAppointment extends Model
     {
         return $this->hasMany(ServiceDetail::class, 'appointment_id', 'appointment_id');
     }
+
+    public function transaction()
+    {
+        return $this->hasOne(Transaction::class, 'appointment_id', 'appointment_id');
+    }
 }
