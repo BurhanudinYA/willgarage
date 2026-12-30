@@ -102,10 +102,10 @@
     gap: 0.4rem;
     min-width: 128px;
     cursor: pointer;
-    transition: backgroun-color 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
-.wg-sp.wg-sp-restock-btn:hover {
+.wg-sp-restock-btn:hover {
     background-color: var(--wg-orange);
     color: var(--wg-white);
 }

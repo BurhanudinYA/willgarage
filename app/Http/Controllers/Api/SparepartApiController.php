@@ -4,11 +4,18 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Sparepart;
+use App\Services\SparepartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use RuntimeException;
+use Throwable;
 
 class SparepartApiController extends Controller {
+    public function __construct(
+        private readonly SparepartService $sparepartService
+    ) {}
+
     private function formatSparepart(Sparepart $sparepart): array {
         return [
             'sparepart_id' => $sparepart->sparepart_id,
@@ -48,16 +55,46 @@ class SparepartApiController extends Controller {
             'part_name'      => 'required|string|max:100',
             'stock'          => 'required|integer|min:0',
             'purchase_price' => 'required|numeric|min:0',
-            'selling_price'  => 'required|numeric|min:0',
+            'selling_price'  => 'required|numeric|min:0|gte:purchase_price',
         ]);
 
-        $sparepart = Sparepart::create($validated);
+        try {
+            $sparepart = $this->sparepartService->createSparepart($validated);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Sparepart berhasil ditambahkan.',
-            'data'    => $this->formatSparepart($sparepart),
-        ], 201);
+            return response()->json([
+                'success' => true,
+                'message' => 'Sparepart berhasil ditambahkan.',
+                'data' => $this->formatSparepart($sparepart),
+            ], 201);
+        } catch (RuntimeException $e) {
+            return response()->json([
+                'success' => false,
+                'message'=> $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    public function destroy(Sparepart $sparepart): JsonResponse {
+        try {
+            $this->sparepartService->deleteSparepart($sparepart);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Sparepart berhasil dihapus',
+            ], 200);
+        } catch (RuntimeException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        } catch (Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat menghapus sparepart.',
+            ], 500);
+        }
     }
 
     public function show(Sparepart $sparepart): JsonResponse {
@@ -84,21 +121,22 @@ class SparepartApiController extends Controller {
             'selling_price'  => 'sometimes|required|numeric|min:0',
         ]);
 
+        $newPurchase = (float) ($validated['purchase_price'] ?? $sparepart->purchase_price);
+        $newSelling = (float) ($validated['selling_price'] ?? $sparepart->selling_price);
+
+        if ($newSelling < $newPurchase) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Harga jual tidak boleh lebih kecil dari harga beli.',
+            ], 422);
+        }
+
         $sparepart->update($validated);
 
         return response()->json([
             'success' => true,
             'message' => 'Sparepart berhasil diperbarui.',
             'data'    => $this->formatSparepart($sparepart),
-        ], 200);
-    }
-
-    public function destroy(Sparepart $sparepart): JsonResponse {
-        $sparepart->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Sparepart berhasil dihapus.',
         ], 200);
     }
 }
